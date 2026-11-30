@@ -14,8 +14,6 @@ export default function PodcastingPage() {
       eyebrow="Grow"
       title="You talk. We handle the rest"
       intro="Record the conversation and hand it over. We edit it, mix it and turn every episode into weeks of content your audience will actually see."
-      image="/work/podcasting.jpg"
-      imageAlt="Two suited goats recording a podcast in a red-lit studio"
       highlights={[
         { title: 'Clean episodes', text: 'Studio-grade post-production' },
         { title: 'Repurposed for every platform', text: 'Reels, Shorts, X, LinkedIn' },
@@ -24,26 +22,26 @@ export default function PodcastingPage() {
       portfolio={{
         title: 'Podcasting at its best',
         text: 'A look at the conversations we’ve shaped.',
-        // Add src and poster to a slot to show its video. The first slot is the large one.
+        // Each slot takes either youtube: '<video id>' or src and poster. The first is the large one.
         videos: [
           { title: 'Podcast video 1', src: '', poster: '' },
-          { title: 'Podcast video 2', src: '', poster: '' },
-          { title: 'Podcast video 3', src: '', poster: '' },
+          { title: 'Cold Calling Is Dead: The Reality of Cold Calls in 2026', youtube: 'PANK9oqj6M0' },
+          { title: 'How Flora Fertility Raised $5M to Build a New Category', youtube: 'BIFTD650Ca4' },
         ],
       }}
       shorts={{
         title: 'Small clips, big reach',
         text: 'Your best moments, cut vertical and made to be shared.',
         videos: [
-          { title: 'Short 1', src: '', poster: '' },
-          { title: 'Short 2', src: '', poster: '' },
-          { title: 'Short 3', src: '', poster: '' },
-          { title: 'Short 4', src: '', poster: '' },
+          { title: 'Short 1', youtube: '2FRzj3pd4cg' },
+          { title: 'If we’re wrong, then it might be the end of Menlo', youtube: 'ySVSiLtXRec' },
+          { title: 'Ask Any Founder Who Actually Wired Them Money', youtube: 'SGWOnbONLsA' },
+          { title: 'Fiverr’s CEO Explains Its Purpose In The AI Era', youtube: '-gHmEV0unT0' },
         ],
         points: [
-          { title: 'Picked with care', text: 'We listen for the lines that make people stop, then build a clip around each one.' },
-          { title: 'Made to fit', text: 'Framed and sized for the place it will be watched, with captions that are easy to read.' },
-          { title: 'Hooked early', text: 'Every clip opens on its strongest beat, so viewers have a reason to stay.' },
+          { title: 'Picked with care', text: 'Only the moments worth sharing' },
+          { title: 'Made to fit', text: 'Sized and captioned for every feed' },
+          { title: 'Hooked early', text: 'The strongest beat always comes first' },
         ],
       }}
       scrollSteps={{

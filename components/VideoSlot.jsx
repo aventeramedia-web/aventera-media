@@ -1,11 +1,19 @@
+import YouTubeVideo from './YouTubeVideo';
+
 const isDev = process.env.NODE_ENV === 'development';
 
-// Slots without a file appear only in local development, so visitors never
+// Slots without a video appear only in local development, so visitors never
 // see an empty box.
-export const visibleVideos = (videos) => (isDev ? videos : videos.filter((v) => v.src));
+export const visibleVideos = (videos) => (isDev ? videos : videos.filter((v) => v.src || v.youtube));
 
-export default function VideoSlot({ video, className }) {
+export default function VideoSlot({ video, vertical, className }) {
   const frame = `w-full rounded-2xl border bg-black ${className}`;
+
+  if (video.youtube) {
+    return (
+      <YouTubeVideo id={video.youtube} title={video.title} vertical={vertical} className={`${frame} border-paper/10`} />
+    );
+  }
 
   if (!video.src) {
     return (

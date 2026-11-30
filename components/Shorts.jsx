@@ -19,16 +19,16 @@ export default function Shorts({ title, text, videos, points }) {
         <div className="flex flex-wrap justify-center gap-4">
           {visible.map((v) => (
             <div key={v.title} className="w-[calc(50%-0.5rem)] md:w-[calc(25%-0.75rem)]">
-              <VideoSlot video={v} className="aspect-[9/16]" />
+              <VideoSlot video={v} vertical className="aspect-[9/16]" />
             </div>
           ))}
         </div>
 
         <ul className="mt-5 grid gap-4 md:grid-cols-3">
           {points.map((p) => (
-            <li key={p.title} className="rounded-2xl border border-paper/10 bg-gradient-to-b from-[#171514] to-black p-6">
+            <li key={p.title} className="rounded-2xl border border-paper/10 bg-gradient-to-b from-[#171514] to-black px-5 py-6 text-center">
               <h3 className="text-lg font-heading font-normal tracking-[-0.025em] text-paper">{p.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-paper/60">{p.text}</p>
+              <p className="mt-1 text-sm text-paper/60">{p.text}</p>
             </li>
           ))}
         </ul>

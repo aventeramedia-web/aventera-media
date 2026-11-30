@@ -3,11 +3,16 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import LogoMark from './LogoMark';
+import ServicesMenu from './ServicesMenu';
 
-const links = [
-  { href: '/#services', label: 'Services' },
-  { href: '#contact', label: 'Contact' },
+const services = [
+  { href: '/launch-videos', label: 'Launch videos' },
+  { href: '/podcasting', label: 'Podcasting' },
 ];
+
+const navItem =
+  'rounded-xl px-4 py-2 text-[15px] text-paper/80 transition-colors hover:bg-paper/10 hover:text-paper';
+const mobileItem = 'rounded-lg px-2 py-2.5 text-[15px] text-paper/80 hover:bg-paper/10';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -19,16 +24,14 @@ export default function Header() {
           <LogoMark size="sm" />
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
-          {links.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className="text-[15px] text-paper/80 transition-colors hover:text-redBright"
-            >
-              {l.label}
-            </Link>
-          ))}
+        <nav className="hidden items-center gap-2 md:flex">
+          <Link href="/#top" className={navItem}>
+            Home
+          </Link>
+          <ServicesMenu items={services} triggerClass={navItem} />
+          <Link href="#contact" className={navItem}>
+            Contact
+          </Link>
         </nav>
 
         <div className="flex items-center gap-3">
@@ -55,16 +58,23 @@ export default function Header() {
 
       {open && (
         <nav className="flex flex-col gap-1 border-t border-paper/10 bg-charcoal px-6 py-4 md:hidden">
-          {links.map((l) => (
+          <Link href="/#top" onClick={() => setOpen(false)} className={mobileItem}>
+            Home
+          </Link>
+          <p className="px-2 pb-1 pt-2.5 text-[15px] text-paper/50">Services</p>
+          {services.map((l) => (
             <Link
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              className="rounded-lg px-2 py-2.5 text-[15px] text-paper/80 hover:bg-paper/10"
+              className={`${mobileItem} ml-2 border-l border-paper/10 pl-4`}
             >
               {l.label}
             </Link>
           ))}
+          <Link href="#contact" onClick={() => setOpen(false)} className={mobileItem}>
+            Contact
+          </Link>
           <a
             href="https://calendly.com/aventeramedia"
             target="_blank"

@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import BlobBackground from './BlobBackground';
 import CTA from './CTA';
 import Footer from './Footer';
@@ -27,8 +26,6 @@ export default function ServicePage({
   eyebrow,
   title,
   intro,
-  image,
-  imageAlt,
   highlights,
   film,
   portfolio,
@@ -74,7 +71,7 @@ export default function ServicePage({
             </a>
           </div>
 
-          {film ? (
+          {film && (
             <video
               src={film.src}
               poster={film.poster}
@@ -84,20 +81,9 @@ export default function ServicePage({
               aria-label={film.label}
               className="mt-14 aspect-video w-full rounded-2xl border border-paper/10 bg-black"
             />
-          ) : (
-            <div className="relative mt-14 aspect-video overflow-hidden rounded-2xl border border-paper/10">
-              <Image
-                src={image}
-                alt={imageAlt}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 944px"
-                className="object-cover"
-              />
-            </div>
           )}
 
-          <ul className="mt-5 grid gap-4 sm:grid-cols-3">
+          <ul className={`grid gap-4 sm:grid-cols-3 ${film ? 'mt-5' : 'mt-14'}`}>
             {highlights.map((h) => (
               <li key={h.title} className={`${card} px-5 py-6`}>
                 <p className="text-lg font-heading font-normal tracking-[-0.025em] text-paper">{h.title}</p>

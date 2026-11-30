@@ -17,8 +17,8 @@ export default function Portfolio({ title, text, videos }) {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 md:gap-5">
-          {visible.map((v, i) => (
-            <VideoSlot key={v.title} video={v} className={`aspect-video ${i === 0 ? 'sm:col-span-2' : ''}`} />
+          {visible.map((v) => (
+            <VideoSlot key={v.title} video={v} className={`aspect-video ${v === videos[0] ? 'sm:col-span-2' : ''}`} />
           ))}
         </div>
       </div>
