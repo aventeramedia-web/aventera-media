@@ -19,13 +19,6 @@ const services = [
     bullets: ['Ideation & scripting', 'Storyboard & shotlist', 'Full video production'],
     image: '/work/launch-videos.jpg',
   },
-  {
-    eyebrow: 'Scale',
-    name: 'Clipping',
-    desc: 'We cut long-form recordings into sharp, scroll-stopping clips built to grow your following fast.',
-    bullets: ['Hook-first editing', 'Caption & sound design', 'Daily-ready output'],
-    image: '/work/clipping.jpg',
-  },
 ];
 
 function CardThumb({ eyebrow, image, alt }) {
@@ -35,7 +28,7 @@ function CardThumb({ eyebrow, image, alt }) {
         src={image}
         alt={alt}
         fill
-        sizes="(max-width: 768px) 100vw, 33vw"
+        sizes="(max-width: 768px) 100vw, 50vw"
         className="object-cover transition-transform duration-500 group-hover:scale-105"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
@@ -89,12 +82,12 @@ export default function Services() {
             What we do
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-paper/65">
-            Three ways we help founders, podcasters and experts launch, grow
+            Two ways we help founders, podcasters and experts launch, grow
             and scale their content.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2">
           {services.map((s) => (
             <SpotlightCard key={s.name}>
               <CardThumb eyebrow={s.eyebrow} image={s.image} alt={s.name} />

@@ -1,7 +1,7 @@
 import LogoMark from './LogoMark';
 import BlobBackground from './BlobBackground';
 
-const services = ['Podcasting', 'Launch Videos', 'Clipping'];
+const services = ['Podcasting', 'Launch Videos'];
 
 export default function Footer() {
   return (

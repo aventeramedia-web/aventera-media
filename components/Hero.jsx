@@ -1,7 +1,7 @@
 import BlobBackground from './BlobBackground';
 import Globe from './Globe';
 
-const tags = ['Podcasting', 'Launch Videos', 'Clipping'];
+const tags = ['Podcasting', 'Launch Videos'];
 
 export default function Hero() {
   return (
