@@ -1,16 +1,21 @@
 import ServicePage from '@/components/ServicePage';
 import { pageMetadata } from '@/lib/metadata';
+import { serviceSchema } from '@/lib/site';
+
+const path = '/launch-videos';
+const description =
+  'Launch videos for startups and founders. Aventera Media handles the idea, script, storyboard, motion design, sound and final cuts for your product launch.';
 
 export const metadata = pageMetadata({
-  path: '/launch-videos',
-  title: 'Launch Videos — Aventera Media',
-  description:
-    'Launch films for founders and startups: ideation, scripting, storyboards and full video production.',
+  path,
+  title: 'Launch Video Production for Startups | Aventera Media',
+  description,
 });
 
 export default function LaunchVideosPage() {
   return (
     <ServicePage
+      schema={serviceSchema({ path, name: 'Launch Video Production', description })}
       eyebrow="Launch"
       title="Launch films people talk about"
       intro="Got a product launch or a big new feature coming up? We script, board and animate the film that introduces it, with original creative direction and motion design made to stand apart in a crowded feed."

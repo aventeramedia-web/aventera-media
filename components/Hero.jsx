@@ -27,7 +27,7 @@ export default function Hero() {
       <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-6 md:grid-cols-[1.1fr_1fr] md:gap-8 md:px-10">
         <div className="text-center md:text-left">
           <h1 className="text-3xl font-heading font-normal leading-[1.08] tracking-[-0.025em] text-paper sm:text-5xl md:text-5xl lg:text-6xl xl:text-7xl">
-            <span className="block whitespace-nowrap">Content is your</span>
+            <span className="block whitespace-nowrap">Content is your</span>{' '}
             <span className="block">front door<span className="text-redBright">.</span></span>
           </h1>
 

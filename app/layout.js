@@ -1,4 +1,5 @@
 import localFont from 'next/font/local';
+import { site } from '@/lib/site';
 import './globals.css';
 
 // Body text uses Helvetica Neue / Helvetica where the device has it (see
@@ -30,24 +31,13 @@ const outfit = localFont({
   display: 'swap',
 });
 
-const title = 'Aventera Media — content that gets you found';
-const description =
-  'Editing, podcast repurposing and content strategy for founders, podcasters and experts who want to show up like the authority they already are.';
-
-// The share image comes from app/opengraph-image.png.
+// The share image comes from app/opengraph-image.png. Each page sets its own
+// title, description and canonical address with pageMetadata.
 export const metadata = {
-  metadataBase: new URL('https://www.aventeramedia.in'),
-  title,
-  description,
-  alternates: { canonical: '/' },
-  openGraph: {
-    title,
-    description,
-    url: '/',
-    siteName: 'Aventera Media',
-    type: 'website',
-  },
-  twitter: { card: 'summary_large_image', title, description },
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
+  applicationName: site.name,
 };
 
 export default function RootLayout({ children }) {

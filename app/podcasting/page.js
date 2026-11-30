@@ -1,16 +1,21 @@
 import ServicePage from '@/components/ServicePage';
 import { pageMetadata } from '@/lib/metadata';
+import { serviceSchema } from '@/lib/site';
+
+const path = '/podcasting';
+const description =
+  'Podcast production for founders, startups and VCs: editing, mixing, short-form clips for every platform and a distribution strategy, all handled by Aventera Media.';
 
 export const metadata = pageMetadata({
-  path: '/podcasting',
-  title: 'Podcasting — Aventera Media',
-  description:
-    'End-to-end podcast production: editing and mixing, multi-platform repurposing and distribution strategy.',
+  path,
+  title: 'Podcast Production & Repurposing | Aventera Media',
+  description,
 });
 
 export default function PodcastingPage() {
   return (
     <ServicePage
+      schema={serviceSchema({ path, name: 'Podcast Production', description })}
       eyebrow="Grow"
       title="You talk. We handle the rest"
       intro="Record the conversation and hand it over. We edit it, mix it and turn every episode into weeks of content your audience will actually see."

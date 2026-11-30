@@ -3,6 +3,7 @@ import CTA from './CTA';
 import Footer from './Footer';
 import Header from './Header';
 import Icon from './Icon';
+import JsonLd from './JsonLd';
 import Portfolio from './Portfolio';
 import ScrollSteps from './ScrollSteps';
 import Shorts from './Shorts';
@@ -23,6 +24,7 @@ function SectionHeading({ eyebrow, title, text }) {
 
 // Shared layout for the service pages. Each page passes its own content.
 export default function ServicePage({
+  schema,
   eyebrow,
   title,
   intro,
@@ -40,6 +42,7 @@ export default function ServicePage({
 }) {
   return (
     <main>
+      <JsonLd data={schema} />
       <Header />
 
       <section id="top" className="relative overflow-hidden bg-gradient-to-b from-charcoal to-black pb-20 pt-16 md:pb-28 md:pt-24">
