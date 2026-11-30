@@ -26,12 +26,12 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-6 md:grid-cols-[1.1fr_1fr] md:gap-8 md:px-10">
         <div className="text-center md:text-left">
-          <h1 className="font-body text-3xl font-semibold leading-[0.95] tracking-[-0.05em] text-paper sm:text-5xl md:text-5xl lg:text-6xl xl:text-7xl">
+          <h1 className="text-3xl font-heading font-normal leading-[1.08] tracking-[-0.025em] text-paper sm:text-5xl md:text-5xl lg:text-6xl xl:text-7xl">
             <span className="block whitespace-nowrap">Content is your</span>
             <span className="block">front door<span className="text-redBright">.</span></span>
           </h1>
 
-          <p className="mx-auto mt-8 max-w-md text-lg leading-relaxed text-paper/70 md:mx-0">
+          <p className="font-sub tracking-normal mx-auto mt-8 max-w-md text-lg leading-relaxed text-paper/70 md:mx-0">
             From launch to growth and beyond, we turn your story into
             momentum that lasts.
           </p>
@@ -41,13 +41,13 @@ export default function Hero() {
               href="https://calendly.com/aventeramedia"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-gradient-to-br from-redBright to-wine px-7 py-3.5 text-[15px] font-medium text-paper transition-transform hover:scale-[1.03]"
+              className="rounded-full bg-gradient-to-br from-redBright to-wine px-7 py-3.5 text-[15px] font-medium tracking-[-0.01em] text-paper transition-transform hover:scale-[1.03]"
             >
               Book a call
             </a>
             <a
               href="mailto:contact@aventeramedia.in"
-              className="rounded-full border border-paper/20 px-7 py-3.5 text-[15px] font-medium text-paper transition-colors hover:border-paper/60"
+              className="rounded-full border border-paper/20 px-7 py-3.5 text-[15px] font-medium tracking-[-0.01em] text-paper transition-colors hover:border-paper/60"
             >
               Email Us
             </a>

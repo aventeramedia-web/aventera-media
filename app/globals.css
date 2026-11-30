@@ -9,6 +9,7 @@ html {
 body {
   background-color: #0E0E0E;
   color: #FBFAF7;
+  letter-spacing: -0.005em;
 }
 
 ::selection {
@@ -82,4 +83,40 @@ button:focus-visible {
 .dot-grid {
   background-image: radial-gradient(rgba(251, 250, 247, 0.16) 1px, transparent 1px);
   background-size: 22px 22px;
+}
+
+/* Pin the steps section only where its content fits on screen */
+@media (min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
+  .scroll-steps {
+    height: 300vh;
+  }
+  .scroll-steps-pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 72px 0 0;
+  }
+}
+
+/* Footer wordmark: the dot pulses, and bounces on hover */
+.footer-logo {
+  touch-action: pan-y;
+  overflow: visible;
+}
+.footer-logo-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: logo-dot-pulse 2.8s ease-in-out infinite;
+}
+.footer-logo:hover .footer-logo-dot {
+  animation: logo-dot-bounce 0.7s ease-in-out infinite;
+}
+@keyframes logo-dot-pulse {
+  50% { opacity: 0.45; transform: scale(0.9); }
+}
+@keyframes logo-dot-bounce {
+  50% { transform: translateY(-38%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-logo .footer-logo-dot { animation: none !important; }
 }

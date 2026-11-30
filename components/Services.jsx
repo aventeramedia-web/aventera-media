@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import BlobBackground from './BlobBackground';
 
 const services = [
@@ -11,6 +12,7 @@ const services = [
     desc: 'We handle end-to-end podcast production and turn every episode into weeks of distributable content.',
     bullets: ['Podcast editing & mixing', 'Multi-platform repurposing', 'Distribution strategy'],
     image: '/work/podcasting.jpg',
+    href: '/podcasting',
   },
   {
     eyebrow: 'Launch',
@@ -18,6 +20,7 @@ const services = [
     desc: 'We script, storyboard and produce launch films that make founders and products impossible to ignore.',
     bullets: ['Ideation & scripting', 'Storyboard & shotlist', 'Full video production'],
     image: '/work/launch-videos.jpg',
+    href: '/launch-videos',
   },
 ];
 
@@ -35,11 +38,19 @@ function CardThumb({ eyebrow, image, alt }) {
       <span className="relative rounded-full bg-gradient-to-br from-redBright to-wine px-3 py-1 text-xs font-semibold text-paper">
         {eyebrow}
       </span>
+      <span
+        aria-hidden="true"
+        className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-paper/30 bg-black/40 text-paper backdrop-blur-sm transition-colors duration-300 group-hover:border-redBright group-hover:bg-redBright group-focus-visible:bg-redBright"
+      >
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M5 13 13 5M6.5 5H13v6.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </span>
     </div>
   );
 }
 
-function SpotlightCard({ children }) {
+function SpotlightCard({ href, label, children }) {
   const cardRef = useRef(null);
 
   const handleMouseMove = (e) => {
@@ -53,7 +64,9 @@ function SpotlightCard({ children }) {
   };
 
   return (
-    <div
+    <Link
+      href={href}
+      aria-label={label}
       ref={cardRef}
       onMouseMove={handleMouseMove}
       className="group relative flex flex-col overflow-hidden rounded-2xl border border-paper/10 bg-gradient-to-b from-[#171514] to-black p-5 transition-colors md:p-6 lg:p-7 hover:border-redBright/40"
@@ -67,7 +80,7 @@ function SpotlightCard({ children }) {
         }}
       />
       <div className="relative z-10 flex flex-1 flex-col">{children}</div>
-    </div>
+    </Link>
   );
 }
 
@@ -78,10 +91,10 @@ export default function Services() {
       <div className="relative z-10 mx-auto max-w-6xl px-6 md:px-10">
         <div className="mx-auto mb-14 max-w-2xl text-center">
           <span className="text-sm font-medium uppercase tracking-widest text-redBright">Services</span>
-          <h2 className="mt-3 font-body text-5xl font-semibold tracking-[-0.05em] text-paper md:text-6xl">
+          <h2 className="mt-3 text-5xl font-heading font-normal tracking-[-0.025em] text-paper md:text-6xl">
             What we do
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-paper/65">
+          <p className="font-sub tracking-normal mx-auto mt-4 max-w-xl text-lg text-paper/65">
             Two ways we help founders, podcasters and experts launch, grow
             and scale their content.
           </p>
@@ -89,10 +102,10 @@ export default function Services() {
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
           {services.map((s) => (
-            <SpotlightCard key={s.name}>
+            <SpotlightCard key={s.name} href={s.href} label={`${s.name}: learn more`}>
               <CardThumb eyebrow={s.eyebrow} image={s.image} alt={s.name} />
 
-              <h3 className="mt-6 font-body text-2xl lg:text-3xl font-semibold tracking-[-0.05em] text-paper">
+              <h3 className="mt-6 text-2xl lg:text-3xl font-heading font-normal tracking-[-0.025em] text-paper">
                 {s.name}
               </h3>
               <p className="mt-3 text-[15px] leading-relaxed lg:text-[17px] text-paper/60">

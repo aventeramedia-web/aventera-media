@@ -80,10 +80,10 @@ export default function Work() {
       <BlobBackground tone="dark" />
       <div className="relative z-10 mx-auto max-w-6xl px-6 md:px-10">
         <div className="mx-auto mb-14 max-w-2xl text-center">
-          <h2 className="font-body text-5xl font-semibold tracking-[-0.05em] text-paper md:text-6xl">
+          <h2 className="text-5xl font-heading font-normal tracking-[-0.025em] text-paper md:text-6xl">
             Works
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-paper/65">
+          <p className="font-sub tracking-normal mx-auto mt-4 max-w-xl text-lg text-paper/65">
             A glimpse of what we created. Your content could be next.
           </p>
         </div>

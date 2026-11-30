@@ -1,19 +1,32 @@
 import localFont from 'next/font/local';
 import './globals.css';
 
-// Fonts are bundled so builds never depend on fetching from Google Fonts.
-const archivo = localFont({
-  src: './fonts/archivo-latin.woff2',
-  weight: '500 900',
-  variable: '--font-archivo',
+// Body text uses Helvetica Neue / Helvetica where the device has it (see
+// tailwind.config.js). Inter Tight is the bundled backup for everyone else, so
+// it isn't preloaded: browsers fetch it only when it is needed.
+const interTight = localFont({
+  src: './fonts/inter-tight-latin.woff2',
+  weight: '400 700',
+  variable: '--font-inter-tight',
   display: 'swap',
-  preload: false, // no component uses font-display yet
+  preload: false,
+  adjustFontFallback: false,
 });
 
-const inter = localFont({
-  src: './fonts/inter-latin.woff2',
-  weight: '400 600',
-  variable: '--font-inter',
+// Headlines and card titles. Nohemi's licence (fonts/Nohemi-EULA.pdf) allows
+// commercial use but not modifying the font file.
+const nohemi = localFont({
+  src: './fonts/Nohemi-Regular.woff2',
+  weight: '400',
+  variable: '--font-nohemi',
+  display: 'swap',
+});
+
+// The line under each headline.
+const outfit = localFont({
+  src: './fonts/outfit-latin.woff2',
+  weight: '100 900',
+  variable: '--font-outfit',
   display: 'swap',
 });
 
@@ -39,7 +52,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${inter.variable}`}>
+    <html lang="en" className={`${interTight.variable} ${nohemi.variable} ${outfit.variable}`}>
       <body className="font-body antialiased">{children}</body>
     </html>
   );
