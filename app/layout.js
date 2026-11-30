@@ -1,16 +1,18 @@
-import { Archivo, Inter } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 
-const archivo = Archivo({
-  subsets: ['latin'],
-  weight: ['500', '700', '800', '900'],
+// Fonts are bundled so builds never depend on fetching from Google Fonts.
+const archivo = localFont({
+  src: './fonts/archivo-latin.woff2',
+  weight: '500 900',
   variable: '--font-archivo',
   display: 'swap',
+  preload: false, // no component uses font-display yet
 });
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
+const inter = localFont({
+  src: './fonts/inter-latin.woff2',
+  weight: '400 600',
   variable: '--font-inter',
   display: 'swap',
 });
