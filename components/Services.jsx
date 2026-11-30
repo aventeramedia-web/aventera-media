@@ -23,7 +23,7 @@ const services = [
 
 function CardThumb({ eyebrow, image, alt }) {
   return (
-    <div className="relative flex h-40 items-end overflow-hidden rounded-xl bg-black">
+    <div className="relative flex h-48 items-end md:h-56 lg:h-72 overflow-hidden rounded-xl bg-black">
       <Image
         src={image}
         alt={alt}
@@ -56,7 +56,7 @@ function SpotlightCard({ children }) {
     <div
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-paper/10 bg-gradient-to-b from-[#171514] to-black p-5 transition-colors hover:border-redBright/40"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-paper/10 bg-gradient-to-b from-[#171514] to-black p-5 transition-colors md:p-6 lg:p-7 hover:border-redBright/40"
     >
       {/* spotlight glow layer, follows cursor via CSS vars set on mousemove */}
       <div
@@ -87,21 +87,21 @@ export default function Services() {
           </p>
         </div>
 
-        <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
           {services.map((s) => (
             <SpotlightCard key={s.name}>
               <CardThumb eyebrow={s.eyebrow} image={s.image} alt={s.name} />
 
-              <h3 className="mt-6 font-body text-2xl font-semibold tracking-[-0.05em] text-paper">
+              <h3 className="mt-6 font-body text-2xl lg:text-3xl font-semibold tracking-[-0.05em] text-paper">
                 {s.name}
               </h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-paper/60">
+              <p className="mt-3 text-[15px] leading-relaxed lg:text-[17px] text-paper/60">
                 {s.desc}
               </p>
 
               <ul className="mt-6 space-y-2.5 border-t border-paper/10 pt-5">
                 {s.bullets.map((b) => (
-                  <li key={b} className="flex items-center gap-2.5 text-sm text-paper/70">
+                  <li key={b} className="flex items-center gap-2.5 text-sm text-paper/70 lg:text-base">
                     <span className="h-1 w-1 shrink-0 rounded-full bg-redBright" />
                     {b}
                   </li>
