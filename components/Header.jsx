@@ -5,7 +5,6 @@ import LogoMark from './LogoMark';
 
 const links = [
   { href: '#services', label: 'Services' },
-  { href: '#work', label: 'Work' },
   { href: '#contact', label: 'Contact' },
 ];
 

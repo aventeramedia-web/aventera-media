@@ -28,5 +28,5 @@ Then open http://localhost:3000.
 
 - `app/layout.js` — fonts (Archivo, Inter) and metadata
 - `app/page.js` — assembles the sections in order
-- `components/` — Header, Hero (with Globe), Marquee, Services, Work, CTA, Footer
+- `components/` — Header, Hero (with Globe), Marquee, Services, CTA, Footer (Work is kept but not shown on the page)
 - `tailwind.config.js` — brand colours
