@@ -5,7 +5,7 @@ const logos = [
   { src: '/logos/reach-accelerate.png', alt: 'Reach Accelerate', w: 274, h: 120 },
   { src: '/logos/cluely.png', alt: 'Cluely', w: 458, h: 120 },
   { src: '/logos/figuring-out-media.png', alt: 'Figuring Out Media', w: 475, h: 120 },
-  { src: '/logos/partner-4.png', alt: 'Partner', w: 737, h: 120 },
+  { src: '/logos/partner-4.png', alt: 'Minfluence', w: 737, h: 120 },
 ];
 
 export default function Marquee() {

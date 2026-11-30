@@ -4,24 +4,25 @@ import { useState } from 'react';
 import BlobBackground from './BlobBackground';
 
 const slots = [
-  {
-    label: 'Podcast trailer',
-    duration: '0:32',
-    video: '/videos/podcast-trailer.mp4',
-    poster: '/videos/posters/podcast-trailer.jpg',
-  },
+  // Hidden until the video and poster files are added to public/videos.
+  // {
+  //   label: 'Podcast trailer',
+  //   duration: '0:32',
+  //   video: '/videos/podcast-trailer.mp4',
+  //   poster: '/videos/posters/podcast-trailer.jpg',
+  // },
   {
     label: 'Launch teaser',
-    duration: '0:58',
+    duration: '1:45',
     video: '/videos/launch-teaser.mp4',
     poster: '/videos/posters/launch-teaser.jpg',
   },
-  {
-    label: 'Founder short-form',
-    duration: '0:47',
-    video: '/videos/founder-short-form.mp4',
-    poster: '/videos/posters/founder-short-form.jpg',
-  },
+  // {
+  //   label: 'Founder short-form',
+  //   duration: '0:47',
+  //   video: '/videos/founder-short-form.mp4',
+  //   poster: '/videos/posters/founder-short-form.jpg',
+  // },
 ];
 
 function PlayTile({ label, duration, video, poster }) {
@@ -88,11 +89,11 @@ export default function Work() {
         </div>
       </div>
 
-      <div className="relative z-10 mt-2 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 md:mx-auto md:max-w-[1320px] md:flex-wrap md:justify-center md:overflow-visible md:px-10 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+      <div className={`relative z-10 mt-2 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 md:mx-auto md:max-w-[1320px] md:flex-wrap md:justify-center md:overflow-visible md:px-10 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] ${slots.length === 1 ? 'justify-center' : ''}`}>
         {slots.map((s) => (
           <PlayTile key={s.label} label={s.label} duration={s.duration} video={s.video} poster={s.poster} />
         ))}
-        <div className="w-2 shrink-0 md:hidden" />
+        {slots.length > 1 && <div className="w-2 shrink-0 md:hidden" />}
       </div>
     </section>
   );
