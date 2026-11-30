@@ -8,7 +8,7 @@ export default function About() {
       <div className="mx-auto max-w-4xl px-6 text-center md:px-10">
         <span className="text-sm font-medium uppercase tracking-widest text-redBright">About us</span>
         <h2 className="mt-3 text-balance text-4xl font-heading font-normal leading-[1.1] tracking-[-0.025em] text-paper md:text-5xl">
-          The storytelling engine for startups, founders and VCs
+          The Storytelling &amp; media arm you never had
         </h2>
         <p className="mx-auto mt-6 max-w-2xl font-sub text-lg leading-relaxed tracking-normal text-paper/70">
           Aventera Media helps ambitious teams get seen and remembered. We script, storyboard and produce{' '}

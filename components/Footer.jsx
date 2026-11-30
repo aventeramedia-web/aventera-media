@@ -41,7 +41,7 @@ export default function Footer() {
               <LogoMark size="sm" />
             </div>
             <p className="mt-5 text-sm leading-relaxed text-paper/60">
-              The storytelling engine for startups, founders and VCs.
+              The Storytelling &amp; media arm you never had.
             </p>
             <a
               href="mailto:contact@aventeramedia.in"
