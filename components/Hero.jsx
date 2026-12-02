@@ -1,26 +1,38 @@
-import BlobBackground from './BlobBackground';
 import Globe from './Globe';
 
 const tags = ['Podcasting', 'Launch Videos'];
 
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden bg-gradient-to-b from-charcoal to-black pb-20 pt-14 diagonal-cut-b md:pb-28 md:pt-20">
-      <BlobBackground tone="dark" />
-
+    <section id="top" className="relative overflow-hidden bg-black pb-20 pt-14 diagonal-cut-b md:pb-28 md:pt-20">
+      {/* Muted looping background video. The poster shows while it loads, and
+          instead of the video for visitors who prefer reduced motion. */}
       <div
-        className="pointer-events-none absolute inset-0 z-0 opacity-70"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: 'url(/hero/city-night-poster.jpg)' }}
+      >
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster="/hero/city-night-poster.jpg"
+          className="h-full w-full object-cover motion-reduce:hidden"
+        >
+          <source src="/hero/city-night-640.mp4" type="video/mp4" media="(max-width: 767px)" />
+          <source src="/hero/city-night-1280.mp4" type="video/mp4" />
+        </video>
+      </div>
+      {/* darkens the video so the headline stays readable */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
         style={{
-          backgroundImage:
-            'radial-gradient(1px 1px at 12% 18%, #fff 100%, transparent 100%),' +
-            'radial-gradient(1px 1px at 28% 62%, #fff 100%, transparent 100%),' +
-            'radial-gradient(1.5px 1.5px at 44% 24%, #fff 100%, transparent 100%),' +
-            'radial-gradient(1px 1px at 66% 12%, #fff 100%, transparent 100%),' +
-            'radial-gradient(1px 1px at 82% 40%, #fff 100%, transparent 100%),' +
-            'radial-gradient(1.5px 1.5px at 92% 70%, #fff 100%, transparent 100%),' +
-            'radial-gradient(1px 1px at 8% 80%, #fff 100%, transparent 100%),' +
-            'radial-gradient(1px 1px at 55% 88%, #fff 100%, transparent 100%)',
-          backgroundRepeat: 'no-repeat',
+          background:
+            'linear-gradient(90deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.25) 60%, rgba(0,0,0,0.1) 100%),' +
+            'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.75) 100%)',
         }}
       />
 
