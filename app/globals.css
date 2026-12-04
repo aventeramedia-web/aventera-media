@@ -65,20 +65,6 @@ button:focus-visible {
   }
 }
 
-@keyframes globe-spin {
-  from { background-position: 0 0; }
-  to { background-position: -240px 0; }
-}
-
-.globe-dots {
-  animation: globe-spin 30s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .globe-dots {
-    animation: none;
-  }
-}
 
 .dot-grid {
   background-image: radial-gradient(rgba(251, 250, 247, 0.16) 1px, transparent 1px);

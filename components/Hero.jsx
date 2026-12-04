@@ -1,6 +1,4 @@
-import Globe from './Globe';
 
-const tags = ['Podcasting', 'Launch Videos'];
 
 export default function Hero() {
   return (
@@ -31,24 +29,24 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(90deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.25) 60%, rgba(0,0,0,0.1) 100%),' +
+            'radial-gradient(ellipse 60% 55% at 50% 50%, rgba(0,0,0,0.35) 0%, transparent 100%),' +
             'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.75) 100%)',
         }}
       />
 
-      <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-6 md:grid-cols-[1.1fr_1fr] md:gap-8 md:px-10">
-        <div className="text-center md:text-left">
-          <h1 className="text-3xl font-heading font-normal leading-[1.08] tracking-[-0.025em] text-paper sm:text-5xl md:text-5xl lg:text-6xl xl:text-7xl">
+      <div className="relative z-10 mx-auto flex min-h-[62vh] max-w-6xl flex-col items-center justify-center px-6 text-center md:min-h-[70vh] md:px-10">
+        <div>
+          <h1 className="text-3xl font-heading font-normal leading-[1.08] tracking-[-0.025em] text-paper sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
             <span className="block whitespace-nowrap">Be impossible</span>{' '}
             <span className="block whitespace-nowrap">to scroll past<span className="text-redBright">.</span></span>
           </h1>
 
-          <p className="font-sub tracking-normal mx-auto mt-8 max-w-md text-lg leading-relaxed text-paper/70 md:mx-0">
+          <p className="font-sub tracking-normal mx-auto mt-8 max-w-md text-lg leading-relaxed text-paper/70">
             From launch to growth and beyond, we turn your story into
             momentum that lasts.
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4 md:justify-start">
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <a
               href="https://calendly.com/aventeramedia"
               target="_blank"
@@ -64,21 +62,6 @@ export default function Hero() {
               Email Us
             </a>
           </div>
-
-          <ul className="mt-12 flex flex-wrap justify-center gap-3 md:justify-start">
-            {tags.map((t) => (
-              <li
-                key={t}
-                className="rounded-full border border-paper/15 px-4 py-2 text-sm text-paper/70"
-              >
-                {t}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="flex justify-center md:justify-end">
-          <Globe size={480} />
         </div>
       </div>
     </section>

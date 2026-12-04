@@ -29,5 +29,5 @@ Then open http://localhost:3000.
 - `app/layout.js` — fonts (Nohemi headlines, Outfit subheadlines, Inter Tight backup) and metadata
 - `app/page.js` — assembles the home page sections in order
 - `app/podcasting/page.js`, `app/launch-videos/page.js` — text for each service page (layout in `components/ServicePage.jsx`)
-- `components/` — Header, Hero (with Globe), Marquee, Services, CTA, Footer (Work is kept but not shown on the page)
+- `components/` — Header, Hero (with background video), Marquee, Services, CTA, Footer (Work is kept but not shown on the page)
 - `tailwind.config.js` — brand colours and font lists
