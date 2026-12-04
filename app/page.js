@@ -1,6 +1,5 @@
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
-import Marquee from '@/components/Marquee';
 import Services from '@/components/Services';
 import About from '@/components/About';
 import CTA from '@/components/CTA';
@@ -17,7 +16,6 @@ export default function Home() {
       <JsonLd data={homeSchema} />
       <Header />
       <Hero />
-      <Marquee />
       <Services />
       <About />
       <CTA />

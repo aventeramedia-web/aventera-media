@@ -12,10 +12,17 @@ export default function Marquee() {
   const loop = [...logos, ...logos];
 
   return (
-    <div className="-mt-1 overflow-hidden bg-gradient-to-r from-black via-charcoal to-black py-8">
+    // Sits on the hero video. The edges fade out instead of ending on a hard line.
+    <div
+      className="mx-auto max-w-6xl overflow-hidden"
+      style={{
+        maskImage: 'linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent)',
+        WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent)',
+      }}
+    >
       <div className="flex w-max animate-[scroll_32s_linear_infinite] items-center gap-16 motion-reduce:animate-none">
         {[...loop, ...loop].map((logo, i) => (
-          <span key={i} className="flex h-7 shrink-0 items-center opacity-70 grayscale transition-opacity duration-300 hover:opacity-100 md:h-8">
+          <span key={i} className="flex h-7 shrink-0 items-center opacity-80 grayscale transition-opacity duration-300 hover:opacity-100 md:h-8">
             <Image
               src={logo.src}
               alt={logo.alt}

@@ -1,8 +1,10 @@
 
 
+import Marquee from './Marquee';
+
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden bg-black pb-20 pt-14 diagonal-cut-b md:pb-28 md:pt-20">
+    <section id="top" className="relative overflow-hidden bg-black pb-10 pt-14 md:pb-14 md:pt-20">
       {/* Muted looping background video. The poster shows while it loads, and
           instead of the video for visitors who prefer reduced motion. */}
       <div
@@ -63,6 +65,10 @@ export default function Hero() {
             </a>
           </div>
         </div>
+      </div>
+
+      <div className="relative z-10 mt-6 md:mt-4">
+        <Marquee />
       </div>
     </section>
   );
