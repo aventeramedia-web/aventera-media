@@ -28,6 +28,8 @@ export default function Marquee() {
               alt={logo.alt}
               width={logo.w}
               height={logo.h}
+              // moving logos never look "about to be seen", so lazy loading leaves gaps
+              loading="eager"
               className="h-full w-auto object-contain"
             />
           </span>
