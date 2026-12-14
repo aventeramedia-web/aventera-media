@@ -11,7 +11,7 @@ const services = [
     name: 'Podcasting',
     desc: 'We handle end-to-end podcast production and turn every episode into weeks of distributable content.',
     bullets: ['Podcast editing & mixing', 'Multi-platform repurposing', 'Distribution strategy'],
-    image: '/work/podcasting.jpg',
+    image: '/work/podcasting-moon.jpg',
     href: '/podcasting',
   },
   {
@@ -19,7 +19,7 @@ const services = [
     name: 'Launch Videos',
     desc: 'We script, storyboard and produce launch films that make founders and products impossible to ignore.',
     bullets: ['Ideation & scripting', 'Storyboard & shotlist', 'Full video production'],
-    image: '/work/launch-videos.jpg',
+    image: '/work/launch-rocket.jpg',
     href: '/launch-videos',
   },
 ];
