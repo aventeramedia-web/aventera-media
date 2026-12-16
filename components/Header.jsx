@@ -29,7 +29,10 @@ export default function Header() {
             Home
           </Link>
           <ServicesMenu items={services} triggerClass={navItem} />
-          <Link href="#contact" className={navItem}>
+          <Link href="/about" className={navItem}>
+            About
+          </Link>
+          <Link href="/contact" className={navItem}>
             Contact
           </Link>
         </nav>
@@ -72,7 +75,10 @@ export default function Header() {
               {l.label}
             </Link>
           ))}
-          <Link href="#contact" onClick={() => setOpen(false)} className={mobileItem}>
+          <Link href="/about" onClick={() => setOpen(false)} className={mobileItem}>
+            About
+          </Link>
+          <Link href="/contact" onClick={() => setOpen(false)} className={mobileItem}>
             Contact
           </Link>
           <a

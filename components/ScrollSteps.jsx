@@ -100,7 +100,7 @@ export default function ScrollSteps({ title, text, items, result }) {
                 type="button"
                 onClick={() => select(last)}
                 className={`mt-5 flex w-full items-center gap-4 rounded-2xl border px-6 py-5 text-left transition-colors duration-300 ${
-                  active === last ? 'border-redBright/60 bg-redBright/10' : 'border-paper/10 bg-[#0c0b0b]'
+                  active === last ? 'border-redBright/30 bg-redBright/5' : 'border-paper/10 bg-[#0c0b0b]'
                 }`}
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-redBright/40 bg-redBright/15 text-redBright">
@@ -118,7 +118,7 @@ export default function ScrollSteps({ title, text, items, result }) {
             >
               <div
                 className="absolute inset-0"
-                style={{ background: 'radial-gradient(circle at 50% 48%, rgba(255,65,65,0.85) 0%, rgba(204,2,2,0.55) 24%, rgba(92,0,0,0.25) 42%, transparent 60%)' }}
+                style={{ background: 'radial-gradient(circle at 50% 48%, rgba(255,65,65,0.22) 0%, rgba(204,2,2,0.12) 24%, rgba(92,0,0,0.05) 42%, transparent 60%)' }}
               />
               {stages.map((s, i) => (
                 <div

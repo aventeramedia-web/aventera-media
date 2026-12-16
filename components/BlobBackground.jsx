@@ -5,9 +5,9 @@ const palettes = {
     { color: '#CC0202', size: 360, top: '75%', left: '10%', opacity: 0.1 },
   ],
   dark: [
-    { color: '#FF4141', size: 520, top: '-15%', left: '70%', opacity: 0.22 },
-    { color: '#CC0202', size: 460, top: '55%', left: '-10%', opacity: 0.2 },
-    { color: '#5C0000', size: 380, top: '85%', left: '60%', opacity: 0.25 },
+    { color: '#FF4141', size: 520, top: '-15%', left: '70%', opacity: 0.035 },
+    { color: '#CC0202', size: 460, top: '55%', left: '-10%', opacity: 0.03 },
+    { color: '#5C0000', size: 380, top: '85%', left: '60%', opacity: 0.04 },
   ],
   red: [
     { color: '#FFFFFF', size: 460, top: '-10%', left: '75%', opacity: 0.14 },

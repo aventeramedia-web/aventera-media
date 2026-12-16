@@ -14,9 +14,9 @@ const columns = [
   {
     heading: 'Company',
     links: [
-      { name: 'Home', href: '/#top' },
-      { name: 'What we do', href: '/#services' },
-      { name: 'Contact', href: '#contact' },
+      { name: 'About', href: '/about' },
+      { name: 'Careers', href: '/careers' },
+      { name: 'Contact', href: '/contact' },
     ],
   },
   {

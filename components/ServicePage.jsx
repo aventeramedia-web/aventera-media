@@ -139,7 +139,7 @@ export default function ServicePage({
             <SectionHeading eyebrow="What you get" title={included.title} text={included.text} />
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {included.items.map((i) => (
-                <div key={i.title} className={`${card} p-7 transition-colors hover:border-redBright/40`}>
+                <div key={i.title} className={`${card} p-7 transition-colors hover:border-paper/25`}>
                   <Icon name={i.icon} />
                   <h3 className="mt-5 text-xl font-heading font-normal tracking-[-0.025em] text-paper">{i.title}</h3>
                   <p className="mt-3 text-[15px] leading-relaxed text-paper/65">{i.text}</p>

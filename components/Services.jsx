@@ -35,7 +35,7 @@ function CardThumb({ eyebrow, image, alt }) {
         className="object-cover transition-transform duration-500 group-hover:scale-105"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-      <span className="relative rounded-full bg-gradient-to-br from-redBright to-wine px-3 py-1 text-xs font-semibold text-paper">
+      <span className="absolute left-4 top-4 rounded-lg border border-paper/25 bg-redBright/10 px-3 py-1.5 text-xs font-semibold text-paper shadow-lg shadow-black/20 backdrop-blur-md [text-shadow:0_1px_3px_rgba(0,0,0,0.6)]">
         {eyebrow}
       </span>
       <span
@@ -69,14 +69,14 @@ function SpotlightCard({ href, label, children }) {
       aria-label={label}
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-paper/10 bg-gradient-to-b from-[#171514] to-black p-5 transition-colors md:p-6 lg:p-7 hover:border-redBright/40"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-paper/10 bg-gradient-to-b from-[#171514] to-black p-5 transition-colors md:p-6 lg:p-7 hover:border-paper/25"
     >
       {/* spotlight glow layer, follows cursor via CSS vars set on mousemove */}
       <div
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
           background:
-            'radial-gradient(320px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255,65,65,0.18), transparent 70%)',
+            'radial-gradient(320px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255,65,65,0.05), transparent 70%)',
         }}
       />
       <div className="relative z-10 flex flex-1 flex-col">{children}</div>
