@@ -1,11 +1,12 @@
 import Link from 'next/link';
-import BlobBackground from '@/components/BlobBackground';
 import CTA from '@/components/CTA';
 import Footer from '@/components/Footer';
+import GlassCard, { BigValue, Facts } from '@/components/GlassCard';
 import Header from '@/components/Header';
-import Icon from '@/components/Icon';
 import JsonLd from '@/components/JsonLd';
 import PageHero from '@/components/PageHero';
+import PointList from '@/components/PointList';
+import { heading } from '@/components/ui';
 import { pageMetadata } from '@/lib/metadata';
 import { pageSchema } from '@/lib/site';
 
@@ -15,25 +16,22 @@ const description =
 
 export const metadata = pageMetadata({ path, title: 'About Us | Aventera Media', description });
 
-const card = 'rounded-2xl border border-paper/10 bg-gradient-to-b from-[#171514] to-black';
-
 const beliefs = [
   {
-    icon: 'spark',
     title: 'Story before polish',
     text: 'Beautiful footage means little without a reason to watch. We start with the idea people should remember, then make it look great.',
   },
   {
-    icon: 'person',
     title: 'Sound like you',
     text: 'Your voice and point of view shape every edit, so the work feels like it came from you, not from a template.',
   },
   {
-    icon: 'target',
     title: 'Made to be seen',
     text: 'Every piece is planned for where it will live, from the feed to your homepage, so it reaches the people you want.',
   },
 ];
+
+const card = 'rounded-2xl bg-paper/[.045]';
 
 const services = [
   {
@@ -50,78 +48,71 @@ const services = [
   },
 ];
 
+const facts = [
+  { label: 'What we make', value: 'Launch films, podcasts and clips' },
+  { label: 'Who for', value: 'Startups, founders and VCs' },
+  { label: 'Founder', value: 'Prem Mishra' },
+];
+
 export default function AboutPage() {
   return (
     <main>
       <JsonLd data={pageSchema({ path, name: 'About Aventera Media', type: 'AboutPage' })} />
       <Header />
       <PageHero
-        eyebrow="About us"
         title="The storytelling & media arm you never had"
         intro="Great teams build things worth talking about, but rarely have the time to tell the story well. We step in as your media team, so your launches land and your ideas travel."
-      />
+        photo={{ src: '/hero/city-night-poster.jpg', alt: 'A city skyline at night', position: 'object-center' }}
+      >
+        <GlassCard title="Aventera Media">
+          <BigValue
+            value={
+              <>
+                Made to be seen<span className="text-redBright">.</span>
+              </>
+            }
+            label="Every piece is planned for where it will live"
+            className="text-balance text-4xl md:text-7xl"
+          />
+          <Facts items={facts} stack />
+        </GlassCard>
+      </PageHero>
 
-      <section className="relative bg-black py-20 md:py-28">
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-[1fr_1.4fr] md:gap-16 md:px-10">
-          <h2 className="text-balance text-3xl font-heading font-normal leading-[1.1] tracking-[-0.025em] text-paper md:text-4xl">
-            Why we exist
-          </h2>
-          <div className="space-y-5 text-[17px] leading-relaxed text-paper/70">
-            <p>
-              Startups, founders and investors move fast. They ship products, raise rounds and share hard-won
-              lessons, yet most of it reaches far fewer people than it deserves.
-            </p>
-            <p>
-              Aventera Media closes that gap. We turn launches into films people remember, and conversations into
-              podcasts and clips that keep showing up where your audience spends its time.
-            </p>
-            <p>
-              You bring the product, the expertise and the story. We handle the craft of getting it seen.
-            </p>
+      <section className="bg-charcoal py-16 md:py-24">
+        <div className="mx-auto grid max-w-6xl gap-14 px-6 md:grid-cols-2 md:gap-12 md:px-10 lg:gap-16">
+          <div>
+            <h2 className={heading}>Why we exist</h2>
+            <div className="mt-8 space-y-5 text-[17px] leading-relaxed text-paper/70">
+              <p>
+                Startups, founders and investors move fast. They ship products, raise rounds and share hard-won
+                lessons, yet most of it reaches far fewer people than it deserves.
+              </p>
+              <p>
+                Aventera Media closes that gap. We turn launches into films people remember, and conversations into
+                podcasts and clips that keep showing up where your audience spends its time.
+              </p>
+              <p>You bring the product, the expertise and the story. We handle the craft of getting it seen.</p>
+            </div>
           </div>
+          <PointList title="What we believe" items={beliefs} />
         </div>
       </section>
 
-      <section className="dot-grid relative overflow-hidden bg-charcoal py-20 md:py-28">
-        <BlobBackground tone="dark" />
-        <div className="relative z-10 mx-auto max-w-6xl px-6 md:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
-            <span className="text-sm font-medium uppercase tracking-widest text-redBright">What we believe</span>
-            <h2 className="mt-3 text-balance text-4xl font-heading font-normal leading-[1.1] tracking-[-0.025em] text-paper md:text-5xl">
-              How we approach every project
-            </h2>
-          </div>
-          <div className={`${card} grid divide-y divide-paper/10 md:grid-cols-3 md:divide-x md:divide-y-0`}>
-            {beliefs.map((b) => (
-              <div key={b.title} className="p-7 md:p-8">
-                <Icon name={b.icon} />
-                <h3 className="mt-5 text-xl font-heading font-normal tracking-[-0.025em] text-paper">{b.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-paper/65">{b.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="relative bg-black py-20 md:py-28">
+      <section className="bg-charcoal py-16 md:py-24">
         <div className="mx-auto max-w-6xl px-6 md:px-10">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
-            <span className="text-sm font-medium uppercase tracking-widest text-redBright">What we do</span>
-            <h2 className="mt-3 text-balance text-4xl font-heading font-normal leading-[1.1] tracking-[-0.025em] text-paper md:text-5xl">
-              Two ways we help
-            </h2>
-          </div>
+          <p className="text-[15px] font-medium text-redBright">What we do</p>
+          <h2 className={`${heading} mb-10 mt-1`}>Two ways we help</h2>
           <div className="grid gap-5 md:grid-cols-2">
             {services.map((s) => (
               <Link
                 key={s.href}
                 href={s.href}
-                className={`${card} group block p-7 transition-colors hover:border-paper/25 md:p-8`}
+                className={`${card} group block p-7 transition-colors hover:bg-paper/[.08] md:p-8`}
               >
-                <span className="rounded-lg border border-paper/20 bg-paper/5 px-3 py-1.5 text-xs font-semibold text-paper/80">
+                <span className="rounded-lg bg-paper/[.07] px-3 py-1.5 text-xs font-semibold text-paper/80">
                   {s.eyebrow}
                 </span>
-                <h3 className="mt-6 text-2xl font-heading font-normal tracking-[-0.025em] text-paper">{s.name}</h3>
+                <h3 className="mt-6 text-2xl font-heading font-semibold tracking-[-0.025em] text-paper">{s.name}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-paper/65">{s.text}</p>
                 <span className="mt-6 inline-flex items-center gap-2 text-[15px] font-medium text-paper">
                   Explore {s.name.toLowerCase()}
@@ -132,7 +123,7 @@ export default function AboutPage() {
               </Link>
             ))}
           </div>
-          <p className="mt-10 text-center text-[15px] text-paper/60">
+          <p className="mt-10 text-[15px] text-paper/60">
             Want to build stories with us?{' '}
             <Link href="/careers" className="text-paper underline decoration-redBright/60 underline-offset-4 hover:text-redBright">
               See open roles

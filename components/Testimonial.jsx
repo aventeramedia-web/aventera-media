@@ -16,7 +16,7 @@ export default function Testimonial({ className = '' }) {
         <track kind="captions" src="/videos/new-economies-testimonial.vtt" srcLang="en" label="English" default />
       </video>
       <div>
-        <blockquote className="text-balance text-2xl font-heading font-normal leading-snug tracking-[-0.02em] text-paper md:text-3xl">
+        <blockquote className="text-balance text-2xl font-heading font-semibold leading-snug tracking-[-0.02em] text-paper md:text-3xl">
           “We’ve been working with Prem for quite a few months now… and it’s been awesome.”
         </blockquote>
         <figcaption className="mt-6">

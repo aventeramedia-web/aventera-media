@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
+import CyborgScreen from './CyborgScreen';
 
 const SECONDS = 5;
 
@@ -30,7 +31,8 @@ const empty = [
   'left-[22%] top-[86%] w-[13%]',
 ];
 
-export default function StudySteps({ heading = 'How we work', steps, photo }) {
+// With `frames` (one drawing per step) the photo becomes a screen that changes with the steps.
+export default function StudySteps({ heading = 'How we work', steps, photo, frames }) {
   const [active, setActive] = useState(0);
   const [auto, setAuto] = useState(false);
   const [held, setHeld] = useState(false);
@@ -51,17 +53,22 @@ export default function StudySteps({ heading = 'How we work', steps, photo }) {
     return () => clearTimeout(timer);
   }, [running, active, steps.length]);
 
+  // The steps wait while someone is reading them.
+  const hold = {
+    onMouseEnter: () => setHeld(true),
+    onMouseLeave: () => setHeld(false),
+    onFocus: (e) => setHeld(!frames || e.target.matches(':focus-visible')),
+    onBlur: () => setHeld(false),
+  };
+
   return (
     <section ref={ref} className="overflow-hidden bg-black py-16 md:py-24">
       <div
         className="mx-auto grid max-w-6xl gap-10 px-6 md:px-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-12"
-        onMouseEnter={() => setHeld(true)}
-        onMouseLeave={() => setHeld(false)}
-        onFocus={() => setHeld(true)}
-        onBlur={() => setHeld(false)}
+        {...(!frames && hold)}
       >
-        <div>
-          <h2 className="text-balance text-4xl font-heading font-normal leading-[1.1] tracking-[-0.025em] text-paper md:text-5xl">
+        <div {...(frames && hold)}>
+          <h2 className="text-balance text-3xl font-heading font-semibold leading-[1.1] tracking-[-0.02em] text-paper md:text-4xl">
             {heading}
           </h2>
           <ol className="mt-8 md:mt-10">
@@ -75,9 +82,9 @@ export default function StudySteps({ heading = 'How we work', steps, photo }) {
                       aria-expanded={open}
                       onClick={() => {
                         setActive(i);
-                        setAuto(false);
+                        if (!frames) setAuto(false);
                       }}
-                      className={`w-full py-3 text-left text-xl font-heading font-normal tracking-[-0.02em] transition-colors duration-500 md:text-2xl ${
+                      className={`w-full py-3 text-left text-xl font-heading font-semibold tracking-[-0.02em] transition-colors duration-500 md:text-2xl ${
                         open ? 'text-paper' : 'text-paper/50 hover:text-paper/80'
                       }`}
                     >
@@ -96,41 +103,44 @@ export default function StudySteps({ heading = 'How we work', steps, photo }) {
           </ol>
         </div>
 
-        <div aria-hidden="true">
-          <div className="relative aspect-[5/4]">
-            <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,#000_35%,transparent_72%)]">
-              <Image src={photo.src} alt="" fill sizes="(min-width: 1024px) 620px, 100vw" className={`object-cover brightness-[.6] saturate-[.7] ${photo.position || ''}`} />
-            </div>
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,rgba(143,8,8,.28),transparent_60%)]" />
-            {empty.map((spot) => (
-              <div key={spot} className={`absolute aspect-[16/10] rounded-md border border-paper/10 bg-paper/[.03] ${spot}`} />
-            ))}
-            {steps.map((s, i) => {
-              const on = i === active;
-              return (
-                <div key={s.title} className={`absolute aspect-[16/10] ${spots[i]}`}>
-                  <div
-                    className={`flex h-full w-full items-center justify-center rounded-lg border backdrop-blur-sm transition duration-700 ${
-                      on
-                        ? 'scale-110 border-redBright bg-black/60 text-paper shadow-[0_0_40px_rgba(255,59,48,.45)]'
-                        : 'border-paper/20 bg-black/30 text-paper/35'
-                    }`}
-                  >
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" className="h-1/2 w-1/2">
-                      <path d={icons[s.icon]} />
-                    </svg>
+        {frames ? (
+          <CyborgScreen frames={frames} icons={steps.map((s) => icons[s.icon])} active={active} running={running} seconds={SECONDS} onPick={setActive} />
+        ) : (
+          <div aria-hidden="true">
+            <div className="relative aspect-[5/4]">
+              <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,#000_35%,transparent_72%)]">
+                <Image src={photo.src} alt="" fill sizes="(min-width: 1024px) 620px, 100vw" className={`object-cover brightness-[.6] saturate-[.7] ${photo.position || ''}`} />
+              </div>
+              {empty.map((spot) => (
+                <div key={spot} className={`absolute aspect-[16/10] rounded-md border border-paper/10 bg-paper/[.03] ${spot}`} />
+              ))}
+              {steps.map((s, i) => {
+                const on = i === active;
+                return (
+                  <div key={s.title} className={`absolute aspect-[16/10] ${spots[i]}`}>
+                    <div
+                      className={`flex h-full w-full items-center justify-center rounded-lg border backdrop-blur-sm transition duration-700 ${
+                        on
+                          ? 'scale-110 border-redBright bg-black/60 text-paper shadow-[0_0_40px_rgba(255,59,48,.45)]'
+                          : 'border-paper/20 bg-black/30 text-paper/35'
+                      }`}
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" className="h-1/2 w-1/2">
+                        <path d={icons[s.icon]} />
+                      </svg>
+                    </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
+            <div className="mx-auto mt-8 h-0.5 w-40 overflow-hidden rounded-full bg-paper/15">
+              <div
+                className="h-full origin-left rounded-full bg-redBright transition-transform duration-700"
+                style={{ transform: `scaleX(${(active + 1) / steps.length})` }}
+              />
+            </div>
           </div>
-          <div className="mx-auto mt-8 h-0.5 w-40 overflow-hidden rounded-full bg-paper/15">
-            <div
-              className="h-full origin-left rounded-full bg-paper transition-transform duration-700"
-              style={{ transform: `scaleX(${(active + 1) / steps.length})` }}
-            />
-          </div>
-        </div>
+        )}
       </div>
     </section>
   );

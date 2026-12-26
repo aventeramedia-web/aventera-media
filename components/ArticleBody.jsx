@@ -36,13 +36,13 @@ function Block({ block: b }) {
       return (
         <h2
           id={b.id}
-          className="scroll-mt-28 text-balance pt-8 text-2xl font-heading font-normal leading-tight tracking-[-0.025em] text-paper md:text-3xl"
+          className="scroll-mt-28 text-balance pt-8 text-2xl font-heading font-semibold leading-tight tracking-[-0.025em] text-paper md:text-3xl"
         >
           {b.text}
         </h2>
       );
     case 'h3':
-      return <h3 className="pt-3 text-xl font-heading font-normal tracking-[-0.02em] text-paper">{b.text}</h3>;
+      return <h3 className="pt-3 text-xl font-heading font-semibold tracking-[-0.02em] text-paper">{b.text}</h3>;
     case 'ul':
     case 'ol': {
       const List = b.type;
@@ -62,7 +62,7 @@ function Block({ block: b }) {
           className={`border-l-2 border-redBright pl-6 text-paper ${
             b.text.length > 160
               ? 'text-[17px] leading-relaxed'
-              : 'text-xl font-heading leading-snug tracking-[-0.02em] md:text-2xl'
+              : 'text-xl font-heading font-semibold leading-snug tracking-[-0.02em] md:text-2xl'
           }`}
         >
           <Inline text={b.text} />

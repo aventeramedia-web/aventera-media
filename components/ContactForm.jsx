@@ -1,10 +1,11 @@
 'use client';
 
 import { useState } from 'react';
+import { primaryButton } from './ui';
 import { site } from '@/lib/site';
 
 const field =
-  'w-full rounded-xl border border-paper/15 bg-black/40 px-4 py-3 text-[15px] text-paper placeholder:text-paper/35 transition-colors focus:border-paper/40 focus:outline-none';
+  'w-full rounded-lg border border-paper/15 bg-black/40 px-4 py-3 text-[15px] text-paper placeholder:text-paper/50 transition-colors focus:border-paper/40 focus:outline-none';
 
 // There is no server to send mail from, so the form fills in an email in the
 // visitor's own mail app, addressed to the studio.
@@ -64,11 +65,11 @@ export default function ContactForm() {
       </label>
       <button
         type="submit"
-        className="w-full rounded-full bg-gradient-to-br from-redBright to-wine px-7 py-3.5 text-[15px] font-medium tracking-[-0.01em] text-paper transition-transform hover:scale-[1.01]"
+        className={`${primaryButton} w-full`}
       >
         Send message
       </button>
-      <p role="status" className="text-center text-sm text-paper/50">
+      <p role="status" className="text-center text-sm text-paper/60">
         {opened
           ? `Your email app should now be open. If not, write to us at ${site.email}.`
           : 'This opens an email in your own mail app, ready to send.'}

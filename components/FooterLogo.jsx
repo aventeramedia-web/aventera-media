@@ -43,6 +43,9 @@ export default function FooterLogo() {
 
       {/* catches the pointer between letters too */}
       <rect x="8" y="8" width="1584" height="247" fill="transparent" />
+      {/* dashed outline: the black fill hides the lines where letter shapes overlap */}
+      <path d={word} fill="none" stroke="#FFFFFF" strokeOpacity="0.35" strokeWidth="2" strokeDasharray="6 5" />
+      <path d={word} fill="#000000" />
       <path d={word} fill="url(#footer-logo-base)" />
       <path d={word} fill="url(#footer-logo-glow)" className="opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
       <path d={dot} className="footer-logo-dot" fill="#FF4141" />

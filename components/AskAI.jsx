@@ -46,7 +46,7 @@ export default function AskAI({ prompt = askAboutUs, label, className = '' }) {
               rel="noopener noreferrer nofollow"
               aria-label={`Ask ${t.name}`}
               title={`Ask ${t.name}`}
-              className="flex h-11 w-11 items-center justify-center rounded-lg border border-paper/10 bg-paper/5 text-paper/65 transition-colors hover:border-redBright/60 hover:bg-redBright/10 hover:text-paper"
+              className="flex h-11 w-11 items-center justify-center rounded-lg bg-paper/[.06] text-paper/70 transition-colors hover:bg-redBright/20 hover:text-paper"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" fillRule="evenodd" aria-hidden="true">
                 <path d={t.icon} />

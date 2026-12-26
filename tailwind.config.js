@@ -17,9 +17,9 @@ module.exports = {
         stoneLight: '#D8D4CC',
       },
       fontFamily: {
-        heading: ['var(--font-nohemi)', 'sans-serif'],
-        sub: ['var(--font-outfit)', 'sans-serif'],
-        body: ['"Helvetica Neue"', 'Helvetica', 'var(--font-inter-tight)', 'Arial', 'sans-serif'],
+        heading: ['var(--font-inter-tight)', 'Arial', 'sans-serif'],
+        sub: ['var(--font-inter-tight)', 'Arial', 'sans-serif'],
+        body: ['var(--font-inter-tight)', 'Arial', 'sans-serif'],
       },
       letterSpacing: {
         tight2: '-0.03em',

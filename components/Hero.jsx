@@ -1,10 +1,9 @@
-
-
+import { calendly, outlineButton, primaryButton } from './ui';
 import Marquee from './Marquee';
 
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden bg-black pb-10 pt-14 md:pb-14 md:pt-20">
+    <section id="top" className="relative flex min-h-[100svh] flex-col overflow-hidden bg-black pb-10 pt-28 md:pb-14">
       {/* Muted looping background video. The poster shows while it loads, and
           instead of the video for visitors who prefer reduced motion. */}
       <div
@@ -36,35 +35,27 @@ export default function Hero() {
         }}
       />
 
-      <div className="relative z-10 mx-auto flex min-h-[62vh] max-w-6xl flex-col items-center justify-center px-6 text-center md:min-h-[70vh] md:px-10">
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 content-center gap-8 px-6 md:grid-cols-[3fr_1fr] md:items-center md:px-10">
         <div>
-          <h1 className="text-3xl font-heading font-normal leading-[1.08] tracking-[-0.025em] text-paper sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
+          <h1 className="text-[2.6rem] font-heading font-semibold leading-none tracking-[-0.03em] text-paper sm:text-6xl lg:text-7xl">
             <span className="block whitespace-nowrap">Be impossible</span>{' '}
-            <span className="block whitespace-nowrap">to scroll past<span className="text-redBright">.</span></span>
+            <span className="block whitespace-nowrap">
+              to scroll past<span className="text-redBright">.</span>
+            </span>
           </h1>
-
-          <p className="mx-auto mt-8 text-balance font-sub text-lg tracking-normal text-paper/85">
-            Podcast <span className="text-redBright">·</span> Distribution <span className="hidden text-redBright sm:inline">·</span>{' '}
-            <span className="inline-block">Launch videos for tech companies</span>
-          </p>
-
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <a
-              href="https://calendly.com/aventeramedia"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full bg-gradient-to-br from-redBright to-wine px-7 py-3.5 text-[15px] font-medium tracking-[-0.01em] text-paper transition-transform hover:scale-[1.03]"
-            >
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a href={calendly} target="_blank" rel="noopener noreferrer" className={primaryButton}>
               Book a call
             </a>
-            <a
-              href="mailto:contact@aventeramedia.in"
-              className="rounded-full border border-paper/20 px-7 py-3.5 text-[15px] font-medium tracking-[-0.01em] text-paper transition-colors hover:border-paper/60"
-            >
+            <a href="mailto:contact@aventeramedia.in" className={outlineButton}>
               Email Us
             </a>
           </div>
         </div>
+        <p className="text-balance text-[17px] font-medium leading-normal text-paper/85">
+          Podcast <span className="text-redBright">·</span> Distribution <span className="text-redBright">·</span> Launch
+          videos for tech companies
+        </p>
       </div>
 
       <div className="relative z-10 mt-6 md:mt-4">

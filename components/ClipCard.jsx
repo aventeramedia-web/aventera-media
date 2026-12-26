@@ -17,7 +17,7 @@ export default function ClipCard({ src, hook, href }) {
       <Still {...link} className="group relative aspect-[826/1122] min-w-0 flex-1 overflow-hidden rounded-2xl border border-paper/10 bg-black">
         <Image src={src} alt={`Clip: ${hook}`} fill sizes="(min-width: 1024px) 290px, (min-width: 640px) 40vw, 80vw" className={`object-cover ${href ? 'transition-transform duration-500 group-hover:scale-105' : ''}`} />
         {href && (
-          <span className="absolute left-1/2 top-[74%] flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-paper backdrop-blur-sm transition-colors group-hover:bg-redBright">
+          <span className="absolute left-1/2 top-[74%] flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition-colors group-hover:bg-redBright">
             <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">
               <path d="M4 2.5v11l10-5.5-10-5.5Z" fill="currentColor" />
             </svg>

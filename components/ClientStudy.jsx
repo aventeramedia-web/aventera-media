@@ -33,9 +33,9 @@ export default function ClientStudy({ path, client, logo, tagline, cover, note, 
         facts={facts}
       />
 
-      <section className="bg-black py-16 md:py-24">
+      <section className="bg-charcoal py-16 md:py-24">
         <div className="mx-auto max-w-6xl px-6 md:px-10">
-          <h2 className="text-3xl font-heading font-normal leading-[1.1] tracking-[-0.025em] text-paper md:text-4xl">The work</h2>
+          <h2 className="text-3xl font-heading font-semibold leading-[1.1] tracking-[-0.025em] text-paper md:text-4xl">The work</h2>
           <div className={`mt-10 grid items-center gap-10 lg:gap-14 ${video.vertical ? 'md:grid-cols-[minmax(0,320px)_1fr]' : 'lg:grid-cols-[3fr_2fr]'}`}>
             <YouTubeVideo
               id={video.id}
@@ -47,7 +47,7 @@ export default function ClientStudy({ path, client, logo, tagline, cover, note, 
               {work.map((w) => (
                 <li key={w.href} className="flex items-center justify-between gap-4 py-5">
                   <div>
-                    <p className="text-2xl font-heading font-normal tracking-[-0.025em] text-paper">{w.views} views</p>
+                    <p className="text-2xl font-heading font-semibold tracking-[-0.025em] text-paper">{w.views} views</p>
                     <p className="mt-1 text-[15px] leading-snug text-paper/70">{w.title}</p>
                     <p className="mt-1 text-sm text-paper/60">{w.type}</p>
                   </div>
@@ -56,7 +56,7 @@ export default function ClientStudy({ path, client, logo, tagline, cover, note, 
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Watch: ${w.title}`}
-                    className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-paper/20 px-5 text-sm text-paper transition-colors hover:border-paper/50 hover:bg-paper/10"
+                    className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full bg-paper/[.07] px-5 text-sm font-medium text-paper transition-colors hover:bg-paper/[.13]"
                   >
                     Watch <span aria-hidden="true">↗</span>
                   </a>
@@ -71,7 +71,7 @@ export default function ClientStudy({ path, client, logo, tagline, cover, note, 
         <section className="bg-charcoal py-16 md:py-24">
           <div className="mx-auto max-w-4xl px-6 md:px-10">
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-paper/10 pb-6">
-              <h2 className="text-3xl font-heading font-normal leading-[1.1] tracking-[-0.025em] text-paper md:text-4xl">Reels</h2>
+              <h2 className="text-3xl font-heading font-semibold leading-[1.1] tracking-[-0.025em] text-paper md:text-4xl">Reels</h2>
               <p className="text-base text-paper/60">{reels.note}</p>
             </div>
             <ul className="mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-2">
@@ -89,14 +89,14 @@ export default function ClientStudy({ path, client, logo, tagline, cover, note, 
                       className="absolute inset-0 h-full w-full"
                     />
                   </div>
-                  <p className="mt-5 text-2xl font-heading font-normal tracking-[-0.025em] text-paper">{r.views} views</p>
+                  <p className="mt-5 text-2xl font-heading font-semibold tracking-[-0.025em] text-paper">{r.views} views</p>
                   <p className="mt-1 text-[15px] leading-snug text-paper/70">{r.title}</p>
                   <a
                     href={`https://www.instagram.com/reel/${r.id}/`}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Watch on Instagram: ${r.title}`}
-                    className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-paper/20 px-5 text-sm text-paper transition-colors hover:border-paper/50 hover:bg-paper/10"
+                    className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full bg-paper/[.07] px-5 text-sm font-medium text-paper transition-colors hover:bg-paper/[.13]"
                   >
                     Instagram <span aria-hidden="true">↗</span>
                   </a>

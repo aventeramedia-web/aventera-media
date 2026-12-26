@@ -72,13 +72,13 @@ export default function ServicesMenu({ items, triggerClass }) {
           open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-1 opacity-0'
         }`}
       >
-        <ul className="w-56 rounded-2xl border border-paper/10 bg-[#0c0b0b] p-2 shadow-2xl shadow-black/60">
+        <ul className="w-56 rounded-2xl border border-paper/10 bg-[#171514] p-2 shadow-xl">
           {items.map((l) => (
             <li key={l.href}>
               <Link
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-xl px-4 py-2.5 text-[15px] text-paper/80 transition-colors hover:bg-paper/10 hover:text-paper"
+                className="block rounded-xl px-4 py-2.5 text-sm font-medium text-paper/80 transition-colors hover:bg-paper/10 hover:text-paper"
               >
                 {l.label}
               </Link>

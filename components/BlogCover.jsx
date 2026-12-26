@@ -46,10 +46,10 @@ const covers = {
       {[[210, 120], [590, 120], [170, 235], [630, 235], [250, 350], [550, 350]].map(([x, y]) => (
         <g key={`${x}${y}`}>
           <path d={`M400 225 ${x} ${y}`} {...dim} />
-          <circle cx={x} cy={y} r="24" {...dim} fill="#140808" />
+          <circle cx={x} cy={y} r="24" {...dim} fill="#1a0808" />
         </g>
       ))}
-      <circle cx="400" cy="225" r="58" {...lit} fill="#140808" />
+      <circle cx="400" cy="225" r="58" {...lit} fill="#1a0808" />
       <path d="M385 200v50l40-25-40-25Z" fill={red} />
     </>
   ),
@@ -57,7 +57,7 @@ const covers = {
     <>
       <rect x="170" y="140" width="190" height="130" rx="12" {...dim} />
       <rect x="440" y="140" width="190" height="130" rx="12" {...dim} />
-      <rect x="290" y="105" width="220" height="200" rx="14" {...lit} fill="#140808" />
+      <rect x="290" y="105" width="220" height="200" rx="14" {...lit} fill="#1a0808" />
       <path d="M380 170v70l55-35-55-35Z" fill={red} />
     </>
   ),
@@ -211,6 +211,9 @@ const covers = {
     </g>
   )),
 };
+
+// The cover's frame when it sits at the top of a page.
+export const coverFrame = 'aspect-[16/9] max-w-[1100px]';
 
 export default function BlogCover({ name, className = '' }) {
   return (

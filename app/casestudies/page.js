@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import BlobBackground from '@/components/BlobBackground';
 import CTA from '@/components/CTA';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
@@ -74,7 +73,7 @@ function StudyCard({ study }) {
   const content = (
     <>
       <div
-        className="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl border border-paper/10 bg-[radial-gradient(circle_at_50%_120%,#8f0808,#3a0404_45%,#120c0c_80%)]"
+        className="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_120%,#8f0808,#3a0404_45%,#120c0c_80%)]"
       >
         {cover && (
           <Image
@@ -82,7 +81,7 @@ function StudyCard({ study }) {
             alt=""
             fill
             sizes="(min-width: 1280px) 384px, (min-width: 640px) 50vw, 100vw"
-            className="object-cover brightness-[.72] contrast-[.9] saturate-[.55] sepia-[.3] transition duration-500 group-hover:scale-105 group-hover:brightness-105 group-hover:contrast-100 group-hover:saturate-100 group-hover:sepia-0"
+            className="object-cover brightness-[.72] contrast-[.9] saturate-[.6] transition duration-500 group-hover:scale-105 group-hover:brightness-105 group-hover:contrast-100 group-hover:saturate-100"
           />
         )}
         {cover && logo && <div className="absolute inset-0 bg-black/25 transition-colors duration-500 group-hover:bg-black/10" />}
@@ -96,11 +95,11 @@ function StudyCard({ study }) {
           />
         )}
         {!href && (
-          <span className="absolute left-4 top-4 rounded-full bg-black/40 px-3 py-1 text-[13px] text-paper/80">Coming soon</span>
+          <span className="absolute left-4 top-4 rounded-full bg-black/40 px-3 py-1 text-[13px] text-white/80">Coming soon</span>
         )}
       </div>
       <p className="mt-5 text-sm text-paper/60">{service}</p>
-      <h2 className="mt-2 text-2xl font-heading font-normal tracking-[-0.025em] text-paper">{client}</h2>
+      <h2 className="mt-2 text-xl font-heading font-semibold tracking-[-0.025em] text-paper">{client}</h2>
     </>
   );
 
@@ -119,13 +118,12 @@ export default function CaseStudiesPage() {
       <JsonLd data={pageSchema({ path, name: 'Clients', type: 'CollectionPage' })} />
       <Header />
 
-      <section id="top" className="relative overflow-hidden bg-gradient-to-b from-charcoal to-black pb-24 pt-20 md:pb-32 md:pt-28">
-        <BlobBackground tone="dark" />
-        <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-10">
-          <h1 className="text-center text-5xl font-heading font-normal leading-[1.08] tracking-[-0.025em] text-paper md:text-7xl">
+      <section id="top" className="bg-charcoal pb-16 pt-32 md:pb-24 md:pt-40">
+        <div className="mx-auto max-w-6xl px-6 md:px-10">
+          <h1 className="text-4xl font-heading font-semibold leading-[1.05] tracking-[-0.025em] text-paper md:text-5xl">
             Clients<span className="text-redBright">.</span>
           </h1>
-          <ul className="mt-16 grid gap-x-6 gap-y-12 sm:grid-cols-2 md:mt-20 lg:grid-cols-3 lg:gap-y-16">
+          <ul className="mt-12 grid gap-x-4 gap-y-12 sm:grid-cols-2 md:mt-16 lg:grid-cols-3 lg:gap-y-16">
             {studies.map((s) => (
               <li key={s.client}>
                 <StudyCard study={s} />

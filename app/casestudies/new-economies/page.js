@@ -16,7 +16,7 @@ const description =
 
 export const metadata = pageMetadata({ path, title: 'New Economies Case Study | Aventera Media', description });
 
-const card = 'rounded-2xl border border-paper/10 bg-gradient-to-b from-[#171514] to-black';
+const card = 'rounded-2xl bg-paper/[.045]';
 const img = '/case-studies/new-economies';
 
 const recent = { id: 'DAJ_12_qE0k', title: 'AI Now Writes 80% of Our Code. Here’s What Changed.' };
@@ -66,7 +66,7 @@ const results = [
   },
 ];
 
-const heading = 'text-balance text-3xl font-heading font-normal leading-[1.1] tracking-[-0.025em] text-paper md:text-4xl';
+const heading = 'text-balance text-3xl font-heading font-semibold leading-[1.1] tracking-[-0.025em] text-paper md:text-4xl';
 const body = 'text-[17px] leading-relaxed text-paper/70';
 
 function Shot({ src, alt, width, height, sizes }) {
@@ -127,7 +127,7 @@ export default function NewEconomiesPage() {
         facts={facts}
       />
 
-      <section className="bg-black py-16 md:py-24">
+      <section className="bg-charcoal py-16 md:py-24">
         <div className="mx-auto max-w-3xl px-6 md:px-10">
           <p className="text-xl leading-relaxed text-paper/85">
             Ollie Forsyth had the guests: Reid Hoffman, Joanna Stern, Peter Deng. What the show needed was an audience to
@@ -144,7 +144,7 @@ export default function NewEconomiesPage() {
             new media. Its host, Ollie Forsyth, is the founder of New Economies and New Media, and an angel investor. Forsyth also
             runs the NEW MEDIA Summit, launched with Yahoo at SF Tech Week.
           </p>
-          <p className="mt-10 border-l-2 border-redBright pl-6 text-balance text-2xl font-heading font-normal leading-snug tracking-[-0.02em] text-paper md:text-3xl">
+          <p className="mt-10 border-l-2 border-redBright pl-6 text-balance text-2xl font-heading font-semibold leading-snug tracking-[-0.02em] text-paper md:text-3xl">
             The guest list was already world-class. The channel sat at 11K subscribers.
           </p>
 
@@ -174,14 +174,14 @@ export default function NewEconomiesPage() {
             {clips.map((c) => (
               <li key={c.src}>
                 <Shot src={c.src} width={c.width} height={c.height} sizes="(min-width: 1152px) 524px, 50vw" alt={c.alt} />
-                <p className="mt-4 text-lg font-heading font-normal tracking-[-0.02em] text-paper">{c.value}</p>
+                <p className="mt-4 text-lg font-heading font-semibold tracking-[-0.02em] text-paper">{c.value}</p>
                 <p className="mt-1 text-sm leading-snug text-paper/60">{c.label}</p>
                 <a
                   href={c.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`See the post on X: ${c.label}`}
-                  className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-paper/20 px-5 text-sm text-paper transition-colors hover:border-paper/50 hover:bg-paper/10"
+                  className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full bg-paper/[.07] px-5 text-sm font-medium text-paper transition-colors hover:bg-paper/[.13]"
                 >
                   See post <span aria-hidden="true">↗</span>
                 </a>
@@ -191,14 +191,14 @@ export default function NewEconomiesPage() {
         </div>
       </section>
 
-      <section className="bg-black py-16 md:py-24">
+      <section className="bg-charcoal py-16 md:py-24">
         <div className="mx-auto max-w-6xl px-6 md:px-10">
           <h2 className={heading}>Results by platform</h2>
           <ul className="mt-10 grid gap-4 lg:grid-cols-3">
             {results.map((r) => (
               <li key={r.platform} className={`${card} p-6 md:p-8`}>
                 <h3 className="text-sm text-paper/60">{r.platform}</h3>
-                <p className="mt-5 whitespace-nowrap text-4xl font-heading font-normal tracking-[-0.025em] text-paper xl:text-5xl">
+                <p className="mt-5 whitespace-nowrap text-4xl font-heading font-semibold tracking-[-0.025em] text-paper xl:text-5xl">
                   {r.value}
                 </p>
                 <p className="mt-2 text-[15px] text-paper">{r.label}</p>

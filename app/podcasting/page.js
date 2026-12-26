@@ -97,16 +97,20 @@ export default function PodcastingPage() {
           { title: 'Hooked early', text: 'The strongest beat always comes first' },
         ],
       }}
-      scrollSteps={{
+      steps={{
         title: 'One recording. Weeks of reach.',
-        text: 'You bring the conversation. We turn it into a steady stream of content.',
-        items: [
-          { title: 'Share the recording', art: 'share', text: 'Send us the raw recording along with any notes, links and brand assets.' },
-          { title: 'Shape the episode', art: 'shape', text: 'We edit and mix the full episode, then send it over for your feedback.' },
-          { title: 'Cut the clips', art: 'repurpose', text: 'The strongest moments become standalone content made for each platform.' },
-          { title: 'Publish with a plan', art: 'publish', text: 'Everything is mapped to a schedule, so one recording keeps working for weeks.' },
+        frames: [
+          { scene: 'record', target: [50, 41] },
+          { scene: 'timeline', target: [50, 51], box: [76, 50] },
+          { scene: 'clips', target: [50, 48], box: [68, 58] },
+          { scene: 'schedule', target: [50, 47], box: [60, 62] },
         ],
-        result: { title: 'Your voice travels further', art: 'result' },
+        items: [
+          { title: 'Share the recording', icon: 'post', text: 'Send us the raw recording along with any notes, links and brand assets.' },
+          { title: 'Shape the episode', icon: 'find', text: 'We edit and mix the full episode, then send it over for your feedback.' },
+          { title: 'Cut the clips', icon: 'edit', text: 'The strongest moments become standalone content made for each platform.' },
+          { title: 'Publish with a plan', icon: 'grow', text: 'Everything is mapped to a schedule, so one recording keeps working for weeks.' },
+        ],
       }}
       faqs={faqs}
       cta={{

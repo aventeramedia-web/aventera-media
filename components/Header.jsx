@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import LogoMark from './LogoMark';
 import ServicesMenu from './ServicesMenu';
+import { calendly } from './ui';
 
 const services = [
   { href: '/launch-videos', label: 'Launch videos' },
@@ -11,20 +12,36 @@ const services = [
 ];
 
 const navItem =
-  'rounded-xl px-4 py-2 text-[15px] text-paper/80 transition-colors hover:bg-paper/10 hover:text-paper';
+  'rounded-full px-3.5 py-2 text-sm font-medium text-paper transition-colors hover:bg-paper/10';
+const callButton = 'chevron items-center justify-center gap-2 rounded-full bg-gradient-to-br from-redBright to-wine font-medium text-paper transition hover:brightness-110';
 const mobileItem = 'rounded-lg px-2 py-2.5 text-[15px] text-paper/80 hover:bg-paper/10';
 
+// Clear over the top of the page, then a floating pill once you scroll.
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const pill = scrolled || open;
+
+  useEffect(() => {
+    const check = () => setScrolled(window.scrollY > 40);
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    return () => window.removeEventListener('scroll', check);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-paper/10 bg-gradient-to-b from-charcoal/95 to-charcoal/80 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3 md:px-10">
-        <Link href="/#top" className="flex items-center gap-2">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-4 md:pt-6">
+      <div
+        className={`mx-auto flex items-center justify-between rounded-full transition-[max-width,padding,background-color] duration-300 ${
+          pill ? 'max-w-[820px] bg-[#171514]/85 py-1.5 pl-3 pr-1.5 shadow-[0_0_0_1px_rgba(251,250,247,.12),0_8px_30px_rgba(0,0,0,.5)] backdrop-blur-xl' : 'max-w-6xl px-3 py-1.5 md:px-7'
+        }`}
+      >
+        {/* the negative margin offsets the empty space built into the logo image */}
+        <Link href="/#top" className={`flex items-center transition-[margin] duration-300 ${pill ? '-ml-5' : '-ml-9'}`}>
           <LogoMark size="sm" />
         </Link>
 
-        <nav className="hidden items-center gap-2 lg:flex">
+        <nav className="hidden items-center gap-0.5 lg:flex">
           <Link href="/#top" className={navItem}>
             Home
           </Link>
@@ -42,10 +59,10 @@ export default function Header() {
 
         <div className="flex items-center gap-3">
           <a
-            href="https://calendly.com/aventeramedia"
+            href={calendly}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden rounded-full bg-gradient-to-br from-redBright to-wine px-5 py-2.5 text-[15px] font-medium tracking-[-0.01em] text-paper transition-transform hover:scale-[1.03] sm:inline-block"
+            className={`${callButton} hidden px-4 py-2 text-sm sm:inline-flex`}
           >
             Book a call
           </a>
@@ -53,7 +70,7 @@ export default function Header() {
             aria-label="Toggle menu"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 lg:hidden"
+            className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 lg:hidden"
           >
             <span className={`h-[2px] w-6 bg-paper transition-transform ${open ? 'translate-y-2 rotate-45' : ''}`} />
             <span className={`h-[2px] w-6 bg-paper transition-opacity ${open ? 'opacity-0' : ''}`} />
@@ -63,7 +80,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav className="flex flex-col gap-1 border-t border-paper/10 bg-charcoal px-6 py-4 md:px-10 lg:hidden">
+        <nav className="mx-auto mt-2 flex max-w-[820px] flex-col gap-1 rounded-3xl border border-paper/10 bg-[#171514] p-4 shadow-xl lg:hidden">
           <Link href="/#top" onClick={() => setOpen(false)} className={mobileItem}>
             Home
           </Link>
@@ -88,11 +105,11 @@ export default function Header() {
             Contact
           </Link>
           <a
-            href="https://calendly.com/aventeramedia"
+            href={calendly}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}
-            className="mt-2 rounded-full bg-gradient-to-br from-redBright to-wine px-5 py-2.5 text-center text-[15px] font-medium tracking-[-0.01em] text-paper"
+            className={`${callButton} mt-2 flex px-5 py-2.5 text-[15px]`}
           >
             Book a call
           </a>

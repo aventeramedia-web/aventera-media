@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import LogoMark from './LogoMark';
 import AskAI from './AskAI';
-import BlobBackground from './BlobBackground';
 import FooterLogo from './FooterLogo';
 
 const columns = [
@@ -34,8 +33,7 @@ const columns = [
 
 export default function Footer() {
   return (
-    <footer className="grain relative overflow-hidden bg-gradient-to-b from-charcoal to-black pt-16 text-paper/70 md:pt-24">
-      <BlobBackground tone="dark" />
+    <footer className="relative overflow-hidden border-t border-paper/20 bg-black pt-16 md:pt-24">
       <div className="relative z-10 mx-auto max-w-6xl px-6 md:px-10">
         <div className="flex flex-col justify-between gap-12 md:flex-row">
           <div className="max-w-xs">
@@ -58,7 +56,7 @@ export default function Footer() {
           <div className="grid grid-cols-2 gap-x-10 gap-y-10 sm:grid-cols-3 md:gap-x-16 lg:gap-x-24">
             {columns.map((c) => (
               <div key={c.heading}>
-                <h4 className="text-sm font-medium text-paper">{c.heading}</h4>
+                <h4 className="text-[15px] font-medium text-paper">{c.heading}</h4>
                 <ul className="mt-4 space-y-2.5">
                   {c.links.map((l) => (
                     <li key={l.name}>

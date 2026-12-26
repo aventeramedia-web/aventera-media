@@ -17,8 +17,8 @@ export default function Home() {
       <Header />
       <Hero />
       <Services />
-      <section className="bg-gradient-to-b from-charcoal to-black py-20 text-center md:py-24">
-        <h2 className="px-6 text-3xl font-heading font-normal tracking-[-0.025em] text-paper md:text-4xl">
+      <section className="bg-charcoal py-16 text-center md:py-24">
+        <h2 className="px-6 text-3xl font-heading font-semibold tracking-[-0.02em] text-paper md:text-4xl">
           Don’t take our word for it<span className="text-redBright">.</span>
         </h2>
         <AskAI label="Ask your favourite AI about Aventera Media" className="mt-4" />
