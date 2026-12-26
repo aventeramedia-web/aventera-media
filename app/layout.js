@@ -38,6 +38,8 @@ export const metadata = {
   title: site.title,
   description: site.description,
   applicationName: site.name,
+  // Proves site ownership to Bing Webmaster Tools. Keep it.
+  verification: { other: { 'msvalidate.01': '07B09B8EDD4D26C87477B11D413A35CE' } },
 };
 
 export default function RootLayout({ children }) {
