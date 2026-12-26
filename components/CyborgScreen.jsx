@@ -41,7 +41,7 @@ export default function CyborgScreen({ frames, icons, active, running, seconds, 
   };
 
   return (
-    <div className="[perspective:1200px]">
+    <div className="mx-auto w-full max-w-[27rem] [perspective:1200px] lg:mr-0">
       <div
         ref={ref}
         onPointerMove={move}
@@ -107,11 +107,11 @@ export default function CyborgScreen({ frames, icons, active, running, seconds, 
           <div className="cyborg-cross-x absolute inset-y-0 w-px bg-redBright/50 opacity-0 transition-opacity group-hover:opacity-100" />
           <div className="cyborg-cross-y absolute inset-x-0 h-px bg-redBright/50 opacity-0 transition-opacity group-hover:opacity-100" />
 
-          <div className="absolute bottom-[8%] left-1/2 flex h-[9%] -translate-x-1/2 items-center gap-px md:gap-[3px]">
+          <div className="absolute bottom-[8%] left-1/2 flex h-[9%] -translate-x-1/2 items-center gap-px md:gap-[2px]">
             {Array.from({ length: 21 }, (_, i) => (
               <span
                 key={i}
-                className="cyborg-bar h-full w-px md:w-[2px] rounded-full bg-redBright"
+                className="cyborg-bar h-full w-px md:w-[1.5px] rounded-full bg-redBright"
                 style={{ animationDelay: `${-((i * 7) % 11) * 0.13}s` }}
               />
             ))}
@@ -125,13 +125,13 @@ export default function CyborgScreen({ frames, icons, active, running, seconds, 
             onClick={() => onPick(i)}
             aria-label={`Show step ${i + 1}`}
             aria-pressed={i === active}
-            className={`absolute flex h-11 w-14 items-center justify-center rounded-lg border backdrop-blur-sm transition duration-500 md:h-14 md:w-[4.5rem] ${corners[i].className} ${
+            className={`absolute flex h-11 w-14 items-center justify-center rounded-lg border backdrop-blur-sm transition duration-500 ${corners[i].className} ${
               i === active
                 ? 'border-redBright bg-redBright/25 text-paper shadow-[0_0_30px_rgba(255,59,48,.5)]'
                 : 'border-paper/25 bg-black/50 text-paper/60 hover:border-redBright/70 hover:text-paper'
             }`}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-6 w-6 md:h-7 md:w-7">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-6 w-6">
               <path d={d} />
             </svg>
           </button>

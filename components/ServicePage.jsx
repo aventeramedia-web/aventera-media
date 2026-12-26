@@ -2,11 +2,10 @@ import { Inline } from './ArticleBody';
 import AskAI from './AskAI';
 import CTA from './CTA';
 import Footer from './Footer';
-import GlassCard, { BigValue, Facts } from './GlassCard';
+import GlassCard from './GlassCard';
 import Header from './Header';
 import JsonLd from './JsonLd';
 import PageHero from './PageHero';
-import PointList from './PointList';
 import Portfolio from './Portfolio';
 import Shorts from './Shorts';
 import StudySteps from './StudySteps';
@@ -49,7 +48,7 @@ function PlainTop({ eyebrow, title, intro, highlights }) {
 }
 
 // Shared layout for the service pages. Each page passes its own content.
-export default function ServicePage({ schema, eyebrow, title, intro, photo, topCard, highlights, portfolio, shorts, approach, audience, included, steps, faqs, faqText, cta }) {
+export default function ServicePage({ schema, eyebrow, title, intro, photo, topCard, highlights, portfolio, shorts, steps, faqs, cta }) {
   return (
     <main>
       <JsonLd data={schema} />
@@ -72,20 +71,15 @@ export default function ServicePage({ schema, eyebrow, title, intro, photo, topC
           }
         >
           <GlassCard title={topCard.title} note={topCard.note}>
-            {topCard.film ? (
-              <video
-                src={topCard.film.src}
-                poster={topCard.film.poster}
-                controls
-                playsInline
-                preload="none"
-                aria-label={topCard.film.label}
-                className="aspect-video w-full bg-black"
-              />
-            ) : (
-              <BigValue value={topCard.value} label={topCard.label} className={topCard.valueClass} />
-            )}
-            <Facts items={highlights} stack />
+            <video
+              src={topCard.film.src}
+              poster={topCard.film.poster}
+              controls
+              playsInline
+              preload="none"
+              aria-label={topCard.film.label}
+              className="aspect-video w-full bg-black"
+            />
           </GlassCard>
         </PageHero>
       ) : (
@@ -95,40 +89,12 @@ export default function ServicePage({ schema, eyebrow, title, intro, photo, topC
       {portfolio && <Portfolio {...portfolio} />}
       {shorts && <Shorts {...shorts} />}
 
-      {approach && (
-        <section className="bg-charcoal py-16 md:py-24">
-          <div className="mx-auto grid max-w-6xl gap-14 px-6 md:grid-cols-2 md:gap-12 md:px-10 lg:gap-16">
-            <PointList title={approach.title} items={approach.points} />
-            <PointList title={audience.title} items={audience.items.map((title) => ({ title }))} />
-          </div>
-        </section>
-      )}
-
-      {included && (
-        <section className="bg-charcoal py-16 md:py-24">
-          <div className="mx-auto max-w-6xl px-6 md:px-10">
-            <h2 className={heading}>{included.title}</h2>
-            <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-paper/70">{included.text}</p>
-            {/* the gaps show the lighter colour behind, which draws the grid lines */}
-            <ul className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-paper/10 bg-paper/10 sm:grid-cols-2 lg:grid-cols-3">
-              {included.items.map((i) => (
-                <li key={i.title} className="bg-charcoal p-6 md:p-8">
-                  <h3 className="text-xl font-heading font-semibold tracking-[-0.025em] text-paper">{i.title}</h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-paper/70">{i.text}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
-
       <StudySteps heading={steps.title} steps={steps.items} frames={steps.frames} />
 
       <section className="bg-charcoal py-16 md:py-24">
         <div className="mx-auto grid max-w-6xl gap-10 px-6 md:px-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
           <div>
             <h2 className={heading}>Good to know</h2>
-            {faqText && <p className="mt-4 max-w-sm text-[17px] leading-relaxed text-paper/70">{faqText}</p>}
             <AskAI label="Another question? Ask AI about us" className="mt-8" />
           </div>
           <div className="space-y-1.5">

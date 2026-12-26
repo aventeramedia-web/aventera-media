@@ -124,6 +124,8 @@ button:focus-visible {
 
 /* Homepage service cards */
 .sound-bar { animation: cyborg-bar ease-in-out infinite alternate; }
+.card-button::after { transition: translate 0.25s; }
+.group:hover .card-button::after { translate: 4px 0; }
 .viral-rise { animation: viral-rise 3s ease-out infinite both; }
 .viral-pop { animation: viral-pop 0.45s ease-out; }
 @keyframes viral-rise {

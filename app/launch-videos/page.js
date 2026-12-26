@@ -30,18 +30,6 @@ const faqs = [
     q: 'How long should a launch video be?',
     a: 'Between 30 seconds and two minutes suits most launches. The film we made for [Minfluence](/casestudies/minfluence) runs 1:45, because it introduces a new idea and walks through the whole product.',
   },
-  {
-    q: 'Is a launch video right for us?',
-    a: 'If seeing your product makes it click faster than reading about it, a film will earn its place. If your news fits comfortably in one sentence and an image, a simple post may do the job, and we’ll tell you so.',
-  },
-  {
-    q: 'Should the founder appear on camera?',
-    a: 'It’s a great choice when your story and credibility are a big part of why people will care. When the product speaks best for itself, motion and product visuals can carry the film. We’ll help you choose.',
-  },
-  {
-    q: 'We’re early and not public yet. Can we still work together?',
-    a: 'Yes. Designs, prototypes or a private build give us enough to start shaping the story.',
-  },
 ];
 
 const videos = [launchFilm];
@@ -51,7 +39,7 @@ export default function LaunchVideosPage() {
     <ServicePage
       schema={serviceSchema({ path, name: 'Launch Video Production', description, audience: 'Startups, founders and tech companies', faqs, videos })}
       title="Launch films people talk about"
-      intro="Got a product launch or a big new feature coming up? We script, board and animate the film that introduces it, with original creative direction and motion design made to stand apart in a crowded feed."
+      intro="We script, storyboard and animate the film that introduces your product, made to stand apart in a crowded feed."
       photo={{ src: '/work/launch-rocket.jpg', alt: 'A rocket lifting off through the clouds', position: 'object-[50%_30%]' }}
       topCard={{
         title: 'Minfluence × Aventera',
@@ -65,51 +53,6 @@ export default function LaunchVideosPage() {
           poster: '/videos/posters/launch-teaser.jpg',
           label: 'Minfluence launch teaser, 1:45',
         },
-      }}
-      highlights={[
-        { label: 'A clear message before any visuals', value: 'Story first' },
-        { label: 'See the plan before we produce it', value: 'Planned shot by shot' },
-        { label: 'Cut for the places you launch', value: 'Ready to post' },
-      ]}
-      approach={{
-        title: 'If it could be anyone’s video, it isn’t yours.',
-        points: [
-          {
-            title: 'The sameness trap',
-            text: 'Feeds are packed with launches that borrow the same look and the same lines. They get a polite like, then blend into each other and disappear.',
-          },
-          {
-            title: 'Start with meaning',
-            text: 'We ask what should change in a viewer’s mind by the end. That answer becomes the spine of the film, and every scene has to serve it.',
-          },
-          {
-            title: 'Unmistakably you',
-            text: 'Your screens, your language and your personality shape the visuals and sound, so people recognise you before the logo appears.',
-          },
-        ],
-      }}
-      audience={{
-        title: 'A good fit if you’re…',
-        items: [
-          'An AI or SaaS team with a release on the calendar',
-          'Building something people only understand once they see it',
-          'Putting a technical product in front of developers',
-          'Returning with a new name, look or direction',
-          'Opening up a category nobody has a word for yet',
-          'A founder who wants to share the news personally',
-        ],
-      }}
-      included={{
-        title: 'Everything your launch film needs',
-        text: 'One team carries it the whole way, so nothing gets lost between hands.',
-        items: [
-          { title: 'Concept', text: 'A few possible angles, narrowed to the one with the strongest pull, plus a visual direction to match.' },
-          { title: 'Scriptwriting', text: 'Lean, spoken-style writing that earns attention early and never wanders off the point.' },
-          { title: 'Storyboard & shotlist', text: 'The film on paper first, so you can react to the plan while changes are still easy.' },
-          { title: 'Motion & product visuals', text: 'Your product brought to life with design and animation created for this film.' },
-          { title: 'Music & sound', text: 'A track that sets the mood, effects that add weight, and a balanced mix.' },
-          { title: 'Versions to share', text: 'The main film along with edits shaped for the places you plan to post it.' },
-        ],
       }}
       steps={{
         title: 'From first call to lift-off',
@@ -126,7 +69,6 @@ export default function LaunchVideosPage() {
           { title: 'Shape every version', icon: 'post', text: 'We finish the main film and prepare the edits you’ll share across your channels.' },
         ],
       }}
-      faqText="Quick answers to what founders usually want to know."
       faqs={faqs}
       cta={{
         title: 'Let’s make your launch land.',

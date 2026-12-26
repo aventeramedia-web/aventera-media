@@ -3,7 +3,7 @@
 import { useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { heading } from './ui';
+import { heading, primaryButton } from './ui';
 import ViralPost from './ViralPost';
 
 const services = [
@@ -110,7 +110,7 @@ export default function Services() {
 
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {services.map((s) => (
-            <SpotlightCard key={s.name} href={s.href} label={`${s.name}: learn more`}>
+            <SpotlightCard key={s.name} href={s.href} label={`Explore ${s.name}`}>
               <CardThumb eyebrow={s.eyebrow} image={s.image} alt={s.name}>
                 {s.href === '/podcasting' ? <SoundWave /> : <ViralPost />}
               </CardThumb>
@@ -118,7 +118,7 @@ export default function Services() {
               <div className="flex flex-1 flex-col px-5 pb-6 pt-7 md:px-7 md:pb-7">
                 <h3 className="text-2xl font-heading font-semibold tracking-[-0.025em] text-paper md:text-[1.75rem]">{s.name}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-paper/75">{s.desc}</p>
-                <div className="mt-auto flex items-end justify-between gap-4 pt-6">
+                <div className="mt-auto flex flex-col gap-6 pt-6">
                   <ul className="flex flex-wrap gap-2">
                     {s.bullets.map((b) => (
                       <li key={b} className="rounded-full border border-paper/15 bg-paper/[.06] px-3 py-1.5 text-[13px] text-paper/80">
@@ -126,13 +126,8 @@ export default function Services() {
                       </li>
                     ))}
                   </ul>
-                  <span
-                    aria-hidden="true"
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-redBright to-wine text-paper transition group-hover:brightness-125"
-                  >
-                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-                      <path d="M5 13 13 5M6.5 5H13v6.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
+                  <span className={`${primaryButton} card-button w-full group-hover:brightness-125 sm:w-auto sm:self-start`}>
+                    Explore {s.name}
                   </span>
                 </div>
               </div>

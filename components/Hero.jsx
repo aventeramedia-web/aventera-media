@@ -52,10 +52,14 @@ export default function Hero() {
             </a>
           </div>
         </div>
-        <p className="text-balance text-[17px] font-medium leading-normal text-paper/85">
-          Podcast <span className="text-redBright">·</span> Distribution <span className="text-redBright">·</span> Launch
-          videos for tech companies
-        </p>
+        <ul className="flex flex-wrap gap-x-5 gap-y-2 text-[17px] font-medium text-paper md:block md:divide-y md:divide-paper/20 md:border-y md:border-paper/20 md:text-lg">
+          {['Podcasts', 'Distribution', 'Launch videos'].map((s) => (
+            <li key={s} className="flex items-center gap-2.5 md:py-3">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-redBright" />
+              {s}
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div className="relative z-10 mt-6 md:mt-4">
