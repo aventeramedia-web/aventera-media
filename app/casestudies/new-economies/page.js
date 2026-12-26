@@ -5,9 +5,10 @@ import CTA from '@/components/CTA';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import JsonLd from '@/components/JsonLd';
+import Testimonial from '@/components/Testimonial';
 import YouTubeVideo from '@/components/YouTubeVideo';
 import { pageMetadata } from '@/lib/metadata';
-import { pageSchema, youtubeVideo } from '@/lib/site';
+import { pageSchema, testimonialVideo, youtubeVideo } from '@/lib/site';
 
 const path = '/casestudies/new-economies';
 const description =
@@ -92,6 +93,7 @@ export default function NewEconomiesPage() {
               uploadDate: '2026-10-16T05:27:56-07:00',
               duration: 'PT64M25S',
             }),
+            testimonialVideo,
           ],
         })}
       />
@@ -229,6 +231,11 @@ export default function NewEconomiesPage() {
             />
           </div>
         </div>
+      </section>
+
+      <section className="bg-charcoal px-6 py-16 md:px-10 md:py-24">
+        <h2 className={`${heading} text-center`}>In their words</h2>
+        <Testimonial className="mt-10" />
       </section>
 
       <CTA title="Want this for your show?" text="Book a 30-minute call. We’ll look at your show and tell you exactly where we’d start." />
