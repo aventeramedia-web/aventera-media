@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import BlobBackground from '@/components/BlobBackground';
 import CTA from '@/components/CTA';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
@@ -118,8 +119,9 @@ export default function CaseStudiesPage() {
       <JsonLd data={pageSchema({ path, name: 'Clients', type: 'CollectionPage' })} />
       <Header />
 
-      <section id="top" className="bg-black pb-16 pt-14 md:pb-24 md:pt-20">
-        <div className="mx-auto max-w-7xl px-6 md:px-10">
+      <section id="top" className="relative overflow-hidden bg-gradient-to-b from-charcoal to-black pb-24 pt-20 md:pb-32 md:pt-28">
+        <BlobBackground tone="dark" />
+        <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-10">
           <h1 className="text-center text-5xl font-heading font-normal leading-[1.08] tracking-[-0.025em] text-paper md:text-7xl">
             Clients<span className="text-redBright">.</span>
           </h1>

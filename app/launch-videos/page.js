@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import ServicePage from '@/components/ServicePage';
 import { pageMetadata } from '@/lib/metadata';
 import { launchFilm, serviceSchema } from '@/lib/site';
@@ -50,39 +49,34 @@ export default function LaunchVideosPage() {
   return (
     <ServicePage
       schema={serviceSchema({ path, name: 'Launch Video Production', description, audience: 'Startups, founders and tech companies', faqs, videos })}
+      eyebrow="Launch"
       title="Launch films people talk about"
       intro="Got a product launch or a big new feature coming up? We script, board and animate the film that introduces it, with original creative direction and motion design made to stand apart in a crowded feed."
-      photo={{ src: '/work/launch-rocket.jpg', alt: 'A rocket lifting off through the clouds', position: 'object-[50%_30%]' }}
-      card={{
-        title: 'Minfluence × Aventera',
-        note: (
-          <Link href="/casestudies/minfluence" className="transition-colors hover:text-paper">
-            See how →
-          </Link>
-        ),
-        film: {
-          src: '/videos/launch-teaser.mp4',
-          poster: '/videos/posters/launch-teaser.jpg',
-          label: 'Minfluence launch teaser, 1:45',
-        },
-      }}
       highlights={[
-        { label: 'A clear message before any visuals', value: 'Story first' },
-        { label: 'See the plan before we produce it', value: 'Planned shot by shot' },
-        { label: 'Cut for the places you launch', value: 'Ready to post' },
+        { title: 'Story first', text: 'A clear message before any visuals' },
+        { title: 'Planned shot by shot', text: 'See the plan before we produce it' },
+        { title: 'Ready to post', text: 'Cut for the places you launch' },
       ]}
+      film={{
+        src: '/videos/launch-teaser.mp4',
+        poster: '/videos/posters/launch-teaser.jpg',
+        label: 'Minfluence launch teaser, 1:45',
+      }}
       approach={{
         title: 'If it could be anyone’s video, it isn’t yours.',
         points: [
           {
+            icon: 'repeat',
             title: 'The sameness trap',
             text: 'Feeds are packed with launches that borrow the same look and the same lines. They get a polite like, then blend into each other and disappear.',
           },
           {
+            icon: 'spark',
             title: 'Start with meaning',
             text: 'We ask what should change in a viewer’s mind by the end. That answer becomes the spine of the film, and every scene has to serve it.',
           },
           {
+            icon: 'person',
             title: 'Unmistakably you',
             text: 'Your screens, your language and your personality shape the visuals and sound, so people recognise you before the logo appears.',
           },
@@ -103,22 +97,24 @@ export default function LaunchVideosPage() {
         title: 'Everything your launch film needs',
         text: 'One team carries it the whole way, so nothing gets lost between hands.',
         items: [
-          { title: 'Concept', text: 'A few possible angles, narrowed to the one with the strongest pull, plus a visual direction to match.' },
-          { title: 'Scriptwriting', text: 'Lean, spoken-style writing that earns attention early and never wanders off the point.' },
-          { title: 'Storyboard & shotlist', text: 'The film on paper first, so you can react to the plan while changes are still easy.' },
-          { title: 'Motion & product visuals', text: 'Your product brought to life with design and animation created for this film.' },
-          { title: 'Music & sound', text: 'A track that sets the mood, effects that add weight, and a balanced mix.' },
-          { title: 'Versions to share', text: 'The main film along with edits shaped for the places you plan to post it.' },
+          { icon: 'target', title: 'Concept', text: 'A few possible angles, narrowed to the one with the strongest pull, plus a visual direction to match.' },
+          { icon: 'pen', title: 'Scriptwriting', text: 'Lean, spoken-style writing that earns attention early and never wanders off the point.' },
+          { icon: 'frames', title: 'Storyboard & shotlist', text: 'The film on paper first, so you can react to the plan while changes are still easy.' },
+          { icon: 'layers', title: 'Motion & product visuals', text: 'Your product brought to life with design and animation created for this film.' },
+          { icon: 'sound', title: 'Music & sound', text: 'A track that sets the mood, effects that add weight, and a balanced mix.' },
+          { icon: 'export', title: 'Versions to share', text: 'The main film along with edits shaped for the places you plan to post it.' },
         ],
       }}
-      steps={{
+      scrollSteps={{
         title: 'From first call to lift-off',
+        text: 'A clear path, with your input before every big decision.',
         items: [
-          { title: 'Talk it through', icon: 'find', text: 'We learn about your product, your audience and your date, then agree on what the film has to achieve.' },
-          { title: 'Put it on paper', icon: 'hook', text: 'Script, storyboard and shotlist come together here, and we refine them with your feedback.' },
-          { title: 'Bring it to life', icon: 'edit', text: 'Visuals, motion, music and sound turn the plan into a film, with a review along the way.' },
-          { title: 'Shape every version', icon: 'post', text: 'We finish the main film and prepare the edits you’ll share across your channels.' },
+          { title: 'Talk it through', art: 'talk', text: 'We learn about your product, your audience and your date, then agree on what the film has to achieve.' },
+          { title: 'Put it on paper', art: 'board', text: 'Script, storyboard and shotlist come together here, and we refine them with your feedback.' },
+          { title: 'Bring it to life', art: 'motion', text: 'Visuals, motion, music and sound turn the plan into a film, with a review along the way.' },
+          { title: 'Shape every version', art: 'formats', text: 'We finish the main film and prepare the edits you’ll share across your channels.' },
         ],
+        result: { title: 'You take off', art: 'liftoff' },
       }}
       faqText="Quick answers to what founders usually want to know."
       faqs={faqs}

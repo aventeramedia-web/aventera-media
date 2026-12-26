@@ -1,13 +1,11 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ApplyButton from '@/components/ApplyButton';
+import BlobBackground from '@/components/BlobBackground';
 import Footer from '@/components/Footer';
-import GlassCard from '@/components/GlassCard';
 import Header from '@/components/Header';
 import JsonLd from '@/components/JsonLd';
-import PageHero from '@/components/PageHero';
-import { heading } from '@/components/ui';
-import { careersPhoto, roleBySlug, roles } from '@/lib/careers';
+import { roleBySlug, roles } from '@/lib/careers';
 import { pageMetadata } from '@/lib/metadata';
 import { pageSchema } from '@/lib/site';
 
@@ -25,11 +23,12 @@ export async function generateMetadata({ params }) {
 
 function List({ title, items }) {
   return (
-    <div className="mb-14">
-      <h2 className={heading}>{title}</h2>
-      <ul className="mt-8 divide-y divide-paper/10 border-y border-paper/10">
+    <div className="border-t border-paper/10 py-10">
+      <h2 className="text-2xl font-heading font-normal tracking-[-0.025em] text-paper">{title}</h2>
+      <ul className="mt-6 space-y-3">
         {items.map((item) => (
-          <li key={item} className="py-4 text-[17px] leading-relaxed text-paper/80">
+          <li key={item} className="flex gap-3 text-[16px] leading-relaxed text-paper/70">
+            <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-redBright" />
             {item}
           </li>
         ))}
@@ -50,34 +49,40 @@ export default async function RolePage({ params }) {
       <JsonLd data={pageSchema({ path, name: role.title, type: 'WebPage', parent: { name: 'Careers', path: '/careers' } })} />
       <Header />
 
-      <PageHero
-        back={{ href: '/careers', label: 'All open roles' }}
-        title={role.title}
-        intro={role.summary}
-        actions={<ApplyButton role={role} />}
-        photo={careersPhoto}
-      >
-        <GlassCard title={role.team}>
-          <div className="p-6 md:p-8">
-            <h2 className="text-sm text-paper/60">Role overview</h2>
-            <p className="mt-3 text-lg leading-relaxed text-paper/90">{role.overview}</p>
-            <ul aria-label="Tools" className="mt-6 flex flex-wrap gap-2">
-              {role.tools.map((t) => (
-                <li key={t} className="rounded-full border border-paper/20 px-4 py-1.5 text-sm text-paper/80">
-                  {t}
-                </li>
-              ))}
-            </ul>
+      <section id="top" className="relative overflow-hidden bg-gradient-to-b from-charcoal to-black pb-14 pt-12 md:pb-20 md:pt-16">
+        <BlobBackground tone="dark" />
+        <div className="relative z-10 mx-auto max-w-3xl px-6 md:px-10">
+          <Link href="/careers" className="text-sm text-paper/60 transition-colors hover:text-paper">
+            ← Back to all open roles
+          </Link>
+          <p className="mt-8 text-xs font-semibold uppercase tracking-widest text-redBright">{role.team}</p>
+          <h1 className="mt-3 text-balance text-4xl font-heading font-normal leading-[1.08] tracking-[-0.025em] text-paper md:text-6xl">
+            {role.title}
+          </h1>
+          <p className="mt-5 font-sub text-lg leading-relaxed tracking-normal text-paper/70">{role.summary}</p>
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {role.tools.map((t) => (
+              <li key={t} className="rounded-lg border border-paper/15 px-3 py-1 text-sm text-paper/70">
+                {t}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8">
+            <ApplyButton role={role} />
           </div>
-        </GlassCard>
-      </PageHero>
+        </div>
+      </section>
 
-      <section className="bg-black py-16 md:py-24">
+      <section className="bg-black pb-20 md:pb-28">
         <div className="mx-auto max-w-3xl px-6 md:px-10">
+          <div className="py-10">
+            <h2 className="text-xs font-semibold uppercase tracking-widest text-paper/50">Role overview</h2>
+            <p className="mt-4 text-[17px] leading-relaxed text-paper/75">{role.overview}</p>
+          </div>
           <List title="What you’ll do" items={role.tasks} />
           <List title="What we’re looking for" items={role.requirements} />
 
-          <div className="rounded-3xl border border-paper/15 p-8 text-center md:p-10">
+          <div className="rounded-2xl border border-paper/10 bg-gradient-to-b from-[#171514] to-black p-8 text-center md:p-10">
             <h2 className="text-2xl font-heading font-normal tracking-[-0.025em] text-paper">Think you’d be a good fit?</h2>
             <p className="mx-auto mt-3 max-w-md text-[15px] text-paper/60">
               {role.applyUrl
@@ -96,7 +101,7 @@ export default async function RolePage({ params }) {
                 {others.map((r) => (
                   <li key={r.slug}>
                     <Link href={`/careers/${r.slug}`} className="block rounded-2xl border border-paper/10 p-6 hover:border-paper/25">
-                      <span className="text-sm text-paper/60">{r.team}</span>
+                      <span className="text-xs font-semibold uppercase tracking-widest text-redBright">{r.team}</span>
                       <span className="mt-2 block text-lg text-paper">{r.title}</span>
                     </Link>
                   </li>

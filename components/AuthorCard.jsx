@@ -3,7 +3,7 @@ export default function AuthorCard({ author }) {
     <aside
       id="author"
       aria-label="About the author"
-      className="mt-12 flex scroll-mt-28 items-center gap-4 rounded-2xl border border-paper/15 p-4 md:px-5"
+      className="mt-12 flex scroll-mt-28 items-center gap-4 rounded-2xl border border-paper/10 bg-gradient-to-b from-[#171514] to-black p-4 md:px-5"
     >
       <span
         aria-hidden="true"

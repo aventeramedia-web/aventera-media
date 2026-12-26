@@ -17,7 +17,7 @@ export default function Home() {
       <Header />
       <Hero />
       <Services />
-      <section className="bg-charcoal py-16 text-center md:py-24">
+      <section className="bg-gradient-to-b from-charcoal to-black py-20 text-center md:py-24">
         <h2 className="px-6 text-3xl font-heading font-normal tracking-[-0.025em] text-paper md:text-4xl">
           Don’t take our word for it<span className="text-redBright">.</span>
         </h2>
