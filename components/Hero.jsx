@@ -1,5 +1,6 @@
 import { calendly, outlineButton, primaryButton } from './ui';
 import Marquee from './Marquee';
+import { site } from '@/lib/site';
 
 export default function Hero() {
   return (
@@ -43,6 +44,7 @@ export default function Hero() {
               to scroll past<span className="text-redBright">.</span>
             </span>
           </h1>
+          <p className="mt-6 max-w-lg text-pretty text-[17px] leading-relaxed text-paper/85">{site.description}</p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a href={calendly} target="_blank" rel="noopener noreferrer" className={primaryButton}>
               Book a call

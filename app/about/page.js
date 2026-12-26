@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import CTA from '@/components/CTA';
 import Footer from '@/components/Footer';
@@ -6,7 +7,8 @@ import Header from '@/components/Header';
 import JsonLd from '@/components/JsonLd';
 import PageHero from '@/components/PageHero';
 import PointList from '@/components/PointList';
-import { heading } from '@/components/ui';
+import { heading, outlineButton } from '@/components/ui';
+import { authors } from '@/lib/authors';
 import { pageMetadata } from '@/lib/metadata';
 import { pageSchema } from '@/lib/site';
 
@@ -54,10 +56,12 @@ const facts = [
   { label: 'Founder', value: 'Prem Mishra' },
 ];
 
+const founder = authors['Prem Mishra'];
+
 export default function AboutPage() {
   return (
     <main>
-      <JsonLd data={pageSchema({ path, name: 'About Aventera Media', type: 'AboutPage' })} />
+      <JsonLd data={pageSchema({ path, name: 'About Aventera Media', type: 'AboutPage', person: 'Prem Mishra' })} />
       <Header />
       <PageHero
         title="The storytelling & media arm you never had"
@@ -95,6 +99,32 @@ export default function AboutPage() {
             </div>
           </div>
           <PointList title="What we believe" items={beliefs} />
+        </div>
+      </section>
+
+      <section id="founder" className="scroll-mt-20 bg-black py-16 md:py-24">
+        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 md:flex-row md:items-center md:gap-12 md:px-10">
+          <Image
+            src={founder.photo}
+            alt={founder.name}
+            width={400}
+            height={400}
+            className="h-32 w-32 shrink-0 rounded-full object-cover md:h-40 md:w-40"
+          />
+          <div>
+            <h2 className={heading}>{founder.name}</h2>
+            <p className="mt-3 text-[17px] leading-relaxed text-paper/70">{founder.role}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              {[
+                ['LinkedIn', founder.linkedin],
+                ['X', founder.x],
+              ].map(([name, href]) => (
+                <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${founder.name} on ${name}`} className={outlineButton}>
+                  {name}
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

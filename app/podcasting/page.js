@@ -86,7 +86,7 @@ export default function PodcastingPage() {
         title: 'Small clips, big reach',
         text: 'Your best moments, cut vertical and made to be shared.',
         videos: [
-          { title: 'Short 1', youtube: '2FRzj3pd4cg' },
+          { title: 'Your Brain Was Never Designed for Happiness', youtube: '2FRzj3pd4cg' },
           { title: 'If we’re wrong, then it might be the end of Menlo', youtube: 'ySVSiLtXRec' },
           { title: 'Ask Any Founder Who Actually Wired Them Money', youtube: 'SGWOnbONLsA' },
           { title: 'Fiverr’s CEO Explains Its Purpose In The AI Era', youtube: '-gHmEV0unT0' },
