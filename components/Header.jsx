@@ -24,14 +24,11 @@ export default function Header() {
           <LogoMark size="sm" />
         </Link>
 
-        <nav className="hidden items-center gap-2 lg:flex">
+        <nav className="hidden items-center gap-2 md:flex">
           <Link href="/#top" className={navItem}>
             Home
           </Link>
           <ServicesMenu items={services} triggerClass={navItem} />
-          <Link href="/casestudies" className={navItem}>
-            Case Studies
-          </Link>
           <Link href="/about" className={navItem}>
             About
           </Link>
@@ -53,7 +50,7 @@ export default function Header() {
             aria-label="Toggle menu"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 lg:hidden"
+            className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 md:hidden"
           >
             <span className={`h-[2px] w-6 bg-paper transition-transform ${open ? 'translate-y-2 rotate-45' : ''}`} />
             <span className={`h-[2px] w-6 bg-paper transition-opacity ${open ? 'opacity-0' : ''}`} />
@@ -63,7 +60,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav className="flex flex-col gap-1 border-t border-paper/10 bg-charcoal px-6 py-4 md:px-10 lg:hidden">
+        <nav className="flex flex-col gap-1 border-t border-paper/10 bg-charcoal px-6 py-4 md:hidden">
           <Link href="/#top" onClick={() => setOpen(false)} className={mobileItem}>
             Home
           </Link>
@@ -78,9 +75,6 @@ export default function Header() {
               {l.label}
             </Link>
           ))}
-          <Link href="/casestudies" onClick={() => setOpen(false)} className={mobileItem}>
-            Case Studies
-          </Link>
           <Link href="/about" onClick={() => setOpen(false)} className={mobileItem}>
             About
           </Link>

@@ -5,6 +5,7 @@ import CTA from '@/components/CTA';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import JsonLd from '@/components/JsonLd';
+import YouTubeVideo from '@/components/YouTubeVideo';
 import { pageMetadata } from '@/lib/metadata';
 import { pageSchema } from '@/lib/site';
 
@@ -17,85 +18,58 @@ export const metadata = pageMetadata({ path, title: 'New Economies Case Study | 
 const card = 'rounded-2xl border border-paper/10 bg-gradient-to-b from-[#171514] to-black';
 const img = '/case-studies/new-economies';
 
-const results = [
-  { source: 'YouTube', value: '11K → 45K', label: 'subscribers' },
-  { source: 'YouTube · best episode', value: '236K', label: 'views and 2.2M impressions' },
-  { source: 'YouTube · 90 days', value: '490K', label: 'channel views' },
-  { source: 'YouTube · 28 days', value: '91K', label: 'monthly audience' },
-  { source: 'X · one clip', value: '58K', label: 'views on a Reid Hoffman clip' },
-  { source: 'LinkedIn · 28 days', value: '675K', label: 'impressions' },
+const recent = { id: 'DAJ_12_qE0k', title: 'AI Now Writes 80% of Our Code. Here’s What Changed.' };
+
+const challenges = [
+  { title: 'A small channel', text: 'World-class guests, but only 11K YouTube subscribers to hear them.' },
+  { title: 'Clips without a hook', text: 'Clips led with the guest’s handle instead of a reason to stop scrolling.' },
+  { title: 'Four feeds to fill', text: 'Every weekly episode had to reach people on YouTube, X, Instagram and LinkedIn.' },
 ];
 
-const client = [
-  {
-    title: 'The host',
-    text: 'Ollie Forsyth, founder of New Economies and New Media, and an angel investor. Runs the NEW MEDIA Summit, launched with Yahoo at SF Tech Week.',
-  },
-  {
-    title: 'The guests',
-    text: 'Reid Hoffman, Peter Deng (Felicis), Mercedes Bent, Sanjit Biswas (Samsara), Will Robinson (Plaid), Carter Reum (M13) and Joanna Stern.',
-  },
-  {
-    title: 'The ask',
-    text: 'Edit every weekly episode and its trailer, then turn it into reach on YouTube, X, Instagram and LinkedIn.',
-  },
-];
-
-const system = [
+const blueprint = [
   { title: 'Podcast editing', text: 'The full episode edited end to end: multicam cuts, pacing, sound and the trailer.' },
-  { title: 'Packaging', text: 'Thumbnails, titles and A/B tests for every episode.' },
+  { title: 'Packaging', text: 'One bold claim and one face per thumbnail, with titles and A/B tests for every episode.' },
   { title: 'Clips and hooks', text: 'Clips from every episode, each with a written hook and an on-video title.' },
   { title: 'Distribution', text: 'Native posts on YouTube, X, Instagram and LinkedIn, with results reviewed weekly.' },
 ];
 
-function Heading({ eyebrow, title, text }) {
-  return (
-    <div className="max-w-3xl">
-      <span className="text-sm font-medium uppercase tracking-widest text-redBright">{eyebrow}</span>
-      <h2 className="mt-3 text-balance text-4xl font-heading font-normal leading-[1.1] tracking-[-0.025em] text-paper md:text-5xl">
-        {title}
-      </h2>
-      {text && <p className="mt-5 text-[17px] leading-relaxed text-paper/70">{text}</p>}
-    </div>
-  );
-}
+const clips = [
+  { src: 'x-reid-hoffman.jpg', width: 740, height: 826, value: '58K views', label: 'Reid Hoffman on Sam Altman', alt: 'Post on X with a Reid Hoffman clip, 58K views' },
+  { src: 'x-peter-deng.jpg', width: 738, height: 826, value: '23.8K views', label: 'Peter Deng on Uber', alt: 'Post on X with a Peter Deng clip about Uber, 23.8K views' },
+];
 
-function Stats({ items }) {
-  return (
-    <ul className="mt-8 grid grid-cols-2 gap-6 border-t border-paper/10 pt-6">
-      {items.map((s) => (
-        <li key={s.label}>
-          <p className="text-3xl font-heading font-normal tracking-[-0.025em] text-paper">{s.value}</p>
-          <p className="mt-1 text-sm leading-snug text-paper/60">{s.label}</p>
-        </li>
-      ))}
-    </ul>
-  );
-}
+const results = [
+  {
+    platform: 'YouTube',
+    value: '11K → 45K',
+    label: 'subscribers',
+    text: '490K views in 90 days. The best episode reached 236K views and 2.2M impressions.',
+  },
+  {
+    platform: 'LinkedIn',
+    value: '675K',
+    label: 'impressions in 28 days',
+    text: 'Up 2,093% on the 28 days before. 332K members reached, with 88% of impressions out-of-network.',
+  },
+  {
+    platform: 'X',
+    value: '58K',
+    label: 'views on one clip',
+    text: 'Reid Hoffman on Sam Altman. A Peter Deng clip about Uber added another 23.8K.',
+  },
+];
 
-// Text and numbers on one side, proof on the other.
-function Chapter({ eyebrow, title, text, stats, children, dark }) {
-  return (
-    <section className={`py-16 md:py-24 ${dark ? 'bg-charcoal' : 'bg-black'}`}>
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 md:px-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
-        <div>
-          <Heading eyebrow={eyebrow} title={title} text={text} />
-          <Stats items={stats} />
-        </div>
-        <div>{children}</div>
-      </div>
-    </section>
-  );
-}
+const heading = 'text-balance text-3xl font-heading font-normal leading-[1.1] tracking-[-0.025em] text-paper md:text-4xl';
+const body = 'text-[17px] leading-relaxed text-paper/70';
 
-function Shot({ src, alt, width, height, half }) {
+function Shot({ src, alt, width, height, sizes }) {
   return (
     <Image
       src={`${img}/${src}`}
       alt={alt}
       width={width}
       height={height}
-      sizes={half ? '(min-width: 1024px) 310px, 50vw' : '(min-width: 1024px) 620px, 100vw'}
+      sizes={sizes}
       className="h-auto w-full rounded-2xl border border-paper/10"
     />
   );
@@ -114,27 +88,100 @@ export default function NewEconomiesPage() {
       />
       <Header />
 
-      <section id="top" className="relative overflow-hidden bg-gradient-to-b from-charcoal to-black pb-16 pt-12 md:pb-24 md:pt-16">
+      <section id="top" className="relative overflow-hidden bg-gradient-to-b from-charcoal to-black pt-12 md:pt-16">
         <BlobBackground tone="dark" />
         <div className="relative z-10 mx-auto max-w-6xl px-6 md:px-10">
           <Link href="/casestudies" className="text-sm text-paper/60 transition-colors hover:text-paper">
             ← All case studies
           </Link>
-          <p className="mt-10 text-sm font-medium uppercase tracking-widest text-redBright">Podcasting · New Economies</p>
-          <h1 className="mt-4 max-w-4xl text-balance text-4xl font-heading font-normal leading-[1.08] tracking-[-0.025em] text-paper sm:text-5xl md:text-6xl lg:text-7xl">
-            From 11K to 45K subscribers, one episode at a time<span className="text-redBright">.</span>
-          </h1>
-          <p className="mt-6 max-w-2xl font-sub text-lg leading-relaxed tracking-normal text-paper/70">
-            How we edit, package and distribute Ollie Forsyth’s New Economies podcast across YouTube, X, Instagram and
-            LinkedIn.
+          <div className="mx-auto mt-10 max-w-3xl text-center">
+            <p className="text-sm text-paper/60">Podcasting · Case study · 2026</p>
+            <h1 className="mt-4 text-balance text-5xl font-heading font-normal leading-[1.08] tracking-[-0.025em] text-paper md:text-7xl">
+              New Economies<span className="text-redBright">.</span>
+            </h1>
+            <p className="mx-auto mt-5 max-w-xl text-balance font-sub text-lg leading-relaxed tracking-normal text-paper/70 md:text-xl">
+              How we helped Ollie Forsyth’s podcast grow from 11K to 45K subscribers.
+            </p>
+          </div>
+
+          <div className="relative mt-12 aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-video md:mt-16">
+            <Image
+              src={`${img}/hero.jpg`}
+              alt="Ollie Forsyth, host of New Economies, at the table in the podcast studio"
+              fill
+              priority
+              sizes="(min-width: 1152px) 1072px, 100vw"
+              className="object-cover object-[45%_50%]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 via-35% to-transparent to-65%" />
+            <Image
+              src="/logos/new-economies.png"
+              alt=""
+              width={884}
+              height={120}
+              className="absolute bottom-[14%] left-1/2 h-auto w-3/5 max-w-[460px] -translate-x-1/2"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-black py-16 md:py-24">
+        <div className="mx-auto max-w-3xl px-6 md:px-10">
+          <p className="text-xl leading-relaxed text-paper/85">
+            Ollie Forsyth had the guests: Reid Hoffman, Joanna Stern, Peter Deng. What the show needed was an audience to
+            match. We took on the editing, the packaging and the clips, and built a weekly system to get every episode seen.
+          </p>
+          <dl className={`${card} mt-10 p-6`}>
+            <dt className="text-sm text-paper/60">Industry</dt>
+            <dd className="mt-2 text-[17px] text-paper">AI, tech and new media</dd>
+          </dl>
+
+          <h2 className={`${heading} mt-16 md:mt-20`}>About</h2>
+          <p className={`${body} mt-5`}>
+            New Economies is a series of long-form conversations with the founders, CEOs and investors building AI, tech and
+            new media. Its host, Ollie Forsyth, is the founder of New Economies and New Media, and an angel investor. Forsyth also
+            runs the NEW MEDIA Summit, launched with Yahoo at SF Tech Week.
+          </p>
+          <p className="mt-10 border-l-2 border-redBright pl-6 text-balance text-2xl font-heading font-normal leading-snug tracking-[-0.02em] text-paper md:text-3xl">
+            The guest list was already world-class. The channel sat at 11K subscribers.
           </p>
 
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {results.map((r) => (
-              <li key={r.source + r.value} className={`${card} p-6 md:p-7`}>
-                <p className="text-sm text-paper/60">{r.source}</p>
-                <p className="mt-4 text-4xl font-heading font-normal tracking-[-0.025em] text-paper md:text-5xl">{r.value}</p>
-                <p className="mt-2 text-[15px] text-paper/65">{r.label}</p>
+          <h2 className={`${heading} mt-16 md:mt-20`}>The challenges</h2>
+          <ul className="mt-6 divide-y divide-paper/10 border-y border-paper/10">
+            {challenges.map((c) => (
+              <li key={c.title} className="grid gap-1 py-5 sm:grid-cols-[1fr_2fr] sm:gap-6">
+                <h3 className="text-[17px] text-paper">{c.title}</h3>
+                <p className={body}>{c.text}</p>
+              </li>
+            ))}
+          </ul>
+
+          <h2 className={`${heading} mt-16 md:mt-20`}>The blueprint</h2>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+            {blueprint.map((b) => (
+              <li key={b.title} className={`${card} p-6 md:p-7`}>
+                <h3 className="text-xl font-heading font-normal tracking-[-0.025em] text-paper">{b.title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-paper/65">{b.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="bg-charcoal py-16 md:py-24">
+        <div className="mx-auto max-w-6xl px-6 md:px-10">
+          <h2 className={heading}>The work</h2>
+          <YouTubeVideo
+            id={recent.id}
+            title={recent.title}
+            className="mt-10 aspect-video w-full rounded-2xl border border-paper/10 bg-black"
+          />
+          <ul className="mt-6 grid grid-cols-2 items-start gap-4 md:gap-6">
+            {clips.map((c) => (
+              <li key={c.src}>
+                <Shot src={c.src} width={c.width} height={c.height} sizes="(min-width: 1152px) 524px, 50vw" alt={c.alt} />
+                <p className="mt-4 text-lg font-heading font-normal tracking-[-0.02em] text-paper">{c.value}</p>
+                <p className="mt-1 text-sm leading-snug text-paper/60">{c.label}</p>
               </li>
             ))}
           </ul>
@@ -143,110 +190,35 @@ export default function NewEconomiesPage() {
 
       <section className="bg-black py-16 md:py-24">
         <div className="mx-auto max-w-6xl px-6 md:px-10">
-          <Heading
-            eyebrow="The starting point"
-            title="Great guests, a small channel"
-            text="New Economies is a series of long-form conversations with the founders, CEOs and investors building AI, tech and new media. The guest list was already world-class. But the channel sat at 11K subscribers, and clips led with the guest’s handle instead of a hook."
-          />
-          <div className={`${card} mt-12 grid divide-y divide-paper/10 md:grid-cols-3 md:divide-x md:divide-y-0`}>
-            {client.map((c) => (
-              <div key={c.title} className="p-7 md:p-8">
-                <h3 className="text-xl font-heading font-normal tracking-[-0.025em] text-paper">{c.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-paper/65">{c.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <Chapter
-        dark
-        eyebrow="Thumbnails"
-        title="One claim, one face"
-        text="A big all-caps headline states the guest’s boldest claim. Solo shots get a name card with role and arrow; conversations get the studio two-shot. The channel page reads as one show."
-        stats={[
-          { value: '15K', label: 'views, Peter Deng episode' },
-          { value: '10K', label: 'views, Mercedes Bent episode' },
-        ]}
-      >
-        <Shot src="thumbnails.jpg" width={1550} height={836} alt="Six New Economies episode thumbnails in one matching style" />
-      </Chapter>
-
-      <Chapter
-        eyebrow="YouTube"
-        title="Half a million views in 90 days"
-        text="Steady weekly releases keep the channel between 3K and 10K views a day, and YouTube is recommending the show: 95% of views in the last 28 days came from its home feed and suggested videos."
-        stats={[
-          { value: '490K', label: 'views in 90 days' },
-          { value: '95%', label: 'of views from browse and suggested' },
-        ]}
-      >
-        <Shot
-          src="youtube-90-days.jpg"
-          width={1610}
-          height={850}
-          alt="YouTube Studio showing 4.9 lakh (490K) views in 90 days and 45,116 subscribers"
-        />
-      </Chapter>
-
-      <Chapter
-        dark
-        eyebrow="X"
-        title="Hook first, guest second"
-        text="Every clip opens with the claim, not the handle. The tension comes first and the credibility after, and guests are tagged so their audience shares it."
-        stats={[
-          { value: '58K', label: 'views, Reid Hoffman on Sam Altman' },
-          { value: '23.8K', label: 'views, Peter Deng on Uber' },
-        ]}
-      >
-        <div className="grid grid-cols-2 items-start gap-3 md:gap-5">
-          <Shot half src="x-reid-hoffman.jpg" width={740} height={826} alt="Post on X with a Reid Hoffman clip, 58K views" />
-          <Shot half src="x-peter-deng.jpg" width={738} height={826} alt="Post on X with a Peter Deng clip about Uber, 23.8K views" />
-        </div>
-      </Chapter>
-
-      <Chapter
-        eyebrow="Clip design"
-        title="Captions that carry the claim"
-        text="Bold all-caps headlines for the hot takes, a clean name card for credibility moments, and key words in the coral of the show’s brand. Each format is cut natively for vertical feeds."
-        stats={[
-          { value: '36K', label: 'views, Joanna Stern at Yahoo' },
-          { value: '16.4K', label: 'views, Anthropic IPO take' },
-        ]}
-      >
-        <div className="mx-auto grid max-w-lg grid-cols-2 gap-3 md:gap-5">
-          <Shot half src="clip-joanna-stern.jpg" width={622} height={986} alt="Vertical clip of Joanna Stern speaking, with a name card" />
-          <Shot half src="clip-ipo.jpg" width={622} height={986} alt="Vertical clip with the headline: The Anthropic IPO is bad news for regular investors" />
-        </div>
-      </Chapter>
-
-      <Chapter
-        dark
-        eyebrow="LinkedIn"
-        title="675K impressions in 28 days"
-        text="Up 2,093% on the 28 days before, and most of it reached people outside Ollie’s own network."
-        stats={[
-          { value: '332K', label: 'members reached' },
-          { value: '88%', label: 'out-of-network' },
-        ]}
-      >
-        <div className="mx-auto max-w-lg">
-          <Shot src="linkedin.jpg" width={834} height={730} alt="LinkedIn analytics chart rising to 675,177 impressions, up 2,093%" />
-        </div>
-      </Chapter>
-
-      <section className="bg-black py-16 md:py-24">
-        <div className="mx-auto max-w-6xl px-6 md:px-10">
-          <Heading eyebrow="The weekly system" title="What we run every week" />
-          <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {system.map((s, i) => (
-              <li key={s.title} className={`${card} p-7`}>
-                <span className="text-3xl font-heading font-normal tracking-[-0.025em] text-redBright">{i + 1}</span>
-                <h3 className="mt-5 text-xl font-heading font-normal tracking-[-0.025em] text-paper">{s.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-paper/65">{s.text}</p>
+          <h2 className={heading}>Results by platform</h2>
+          <ul className="mt-10 grid gap-4 lg:grid-cols-3">
+            {results.map((r) => (
+              <li key={r.platform} className={`${card} p-6 md:p-8`}>
+                <h3 className="text-sm text-paper/60">{r.platform}</h3>
+                <p className="mt-5 whitespace-nowrap text-4xl font-heading font-normal tracking-[-0.025em] text-paper xl:text-5xl">
+                  {r.value}
+                </p>
+                <p className="mt-2 text-[15px] text-paper">{r.label}</p>
+                <p className="mt-5 text-[15px] leading-relaxed text-paper/65">{r.text}</p>
               </li>
             ))}
-          </ol>
+          </ul>
+          <div className="mt-4 grid items-start gap-4 lg:grid-cols-[1894fr_1142fr]">
+            <Shot
+              src="youtube-90-days.jpg"
+              width={1610}
+              height={850}
+              sizes="(min-width: 1024px) 660px, 100vw"
+              alt="YouTube Studio showing 4.9 lakh (490K) views in 90 days and 45,116 subscribers"
+            />
+            <Shot
+              src="linkedin.jpg"
+              width={834}
+              height={730}
+              sizes="(min-width: 1024px) 400px, 100vw"
+              alt="LinkedIn analytics chart rising to 675,177 impressions, up 2,093%"
+            />
+          </div>
         </div>
       </section>
 
