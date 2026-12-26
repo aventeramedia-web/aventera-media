@@ -212,6 +212,9 @@ const covers = {
   )),
 };
 
+// The cover's frame when it sits at the top of a page.
+export const coverFrame = 'aspect-[16/9] max-w-[1100px]';
+
 export default function BlogCover({ name, className = '' }) {
   return (
     <div

@@ -1,8 +1,10 @@
 import ContactForm from '@/components/ContactForm';
 import Footer from '@/components/Footer';
+import GlassCard from '@/components/GlassCard';
 import Header from '@/components/Header';
 import JsonLd from '@/components/JsonLd';
 import PageHero from '@/components/PageHero';
+import { calendly, heading, outlineButton, primaryButton } from '@/components/ui';
 import { pageMetadata } from '@/lib/metadata';
 import { pageSchema, site } from '@/lib/site';
 
@@ -12,71 +14,57 @@ const description =
 
 export const metadata = pageMetadata({ path, title: 'Contact Us | Aventera Media', description });
 
-const card = 'rounded-2xl border border-paper/10 bg-gradient-to-b from-[#171514] to-black';
-const calendly = 'https://calendly.com/aventeramedia';
-
 export default function ContactPage() {
   return (
     <main>
       <JsonLd data={pageSchema({ path, name: 'Contact Aventera Media', type: 'ContactPage' })} />
       <Header />
       <PageHero
-        eyebrow="Get in touch"
         title="Let’s make something worth watching"
         intro="Launch videos and podcasting for startups, founders and VCs. Pick a time that suits you, or tell us about your project below."
+        photo={{ src: '/hero/city-night-poster.jpg', alt: 'A city skyline at night', position: 'object-center' }}
+        overlap="md:mt-[max(-36vw,-520px)]"
+        actions={
+          <>
+            <a href="#book" className={primaryButton}>
+              Book a call
+            </a>
+            <a href="#message" className={outlineButton}>
+              Send a message
+            </a>
+          </>
+        }
       >
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-          <a
-            href="#book"
-            className="rounded-full bg-gradient-to-br from-redBright to-wine px-7 py-3.5 text-[15px] font-medium tracking-[-0.01em] text-paper transition-transform hover:scale-[1.03]"
-          >
-            Book a call
-          </a>
-          <a
-            href="#message"
-            className="rounded-full border border-paper/20 px-7 py-3.5 text-[15px] font-medium tracking-[-0.01em] text-paper transition-colors hover:border-paper/60"
-          >
-            Send a message
-          </a>
-        </div>
+        <GlassCard
+          id="book"
+          title={<h2>Book a 30-minute call</h2>}
+          note={
+            <a href={calendly} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-paper">
+              Open Calendly <span aria-hidden="true">↗</span>
+            </a>
+          }
+        >
+          <iframe
+            src={`${calendly}/30min?hide_gdpr_banner=1&background_color=0e0e0e&text_color=fbfaf7&primary_color=ff4141`}
+            title="Book a call with Aventera Media"
+            loading="lazy"
+            className="h-[700px] w-full bg-black"
+          />
+        </GlassCard>
       </PageHero>
 
-      <section id="book" className="scroll-mt-20 bg-black pb-20 md:pb-28">
-        <div className="mx-auto max-w-5xl px-6 md:px-10">
-          <h2 className="mb-6 text-center text-2xl font-heading font-normal tracking-[-0.025em] text-paper md:text-3xl">
-            Book a 30-minute call
-          </h2>
-          <div className={`${card} overflow-hidden`}>
-            <iframe
-              src={`${calendly}?hide_gdpr_banner=1&background_color=0e0e0e&text_color=fbfaf7&primary_color=ff4141`}
-              title="Book a call with Aventera Media"
-              loading="lazy"
-              className="h-[700px] w-full bg-black"
-            />
-          </div>
-          <p className="mt-4 text-center text-sm text-paper/50">
-            Calendar not loading?{' '}
-            <a href={calendly} target="_blank" rel="noopener noreferrer" className="text-paper underline underline-offset-4">
-              Open it on Calendly
-            </a>
-          </p>
-        </div>
-      </section>
-
-      <section id="message" className="scroll-mt-20 bg-gradient-to-b from-black to-charcoal pb-24 md:pb-32">
-        <div className="mx-auto max-w-2xl px-6 md:px-10">
-          <div className={`${card} p-6 md:p-10`}>
-            <h2 className="text-center text-2xl font-heading font-normal tracking-[-0.025em] text-paper md:text-3xl">
-              Send us a message
-            </h2>
-            <p className="mb-8 mt-2 text-center text-[15px] text-paper/60">
+      <section id="message" className="scroll-mt-16 bg-black py-16 md:py-24">
+        <div className="mx-auto grid max-w-6xl gap-10 px-6 md:px-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
+          <div>
+            <h2 className={heading}>Send us a message</h2>
+            <p className="mt-4 text-[17px] leading-relaxed text-paper/70">
               Or email us directly at{' '}
-              <a href={`mailto:${site.email}`} className="text-paper underline underline-offset-4">
+              <a href={`mailto:${site.email}`} className="text-paper underline decoration-redBright/60 underline-offset-4 hover:text-redBright">
                 {site.email}
               </a>
             </p>
-            <ContactForm />
           </div>
+          <ContactForm />
         </div>
       </section>
 

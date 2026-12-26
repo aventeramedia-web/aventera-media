@@ -66,24 +66,6 @@ button:focus-visible {
 }
 
 
-.dot-grid {
-  background-image: radial-gradient(rgba(251, 250, 247, 0.16) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-
-/* Pin the steps section only where its content fits on screen */
-@media (min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
-  .scroll-steps {
-    height: 300vh;
-  }
-  .scroll-steps-pin {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    padding: 72px 0 0;
-  }
-}
-
 /* Footer wordmark: the dot pulses, and bounces on hover */
 .footer-logo {
   touch-action: pan-y;

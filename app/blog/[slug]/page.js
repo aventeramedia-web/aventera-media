@@ -1,15 +1,15 @@
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ArticleBody, { Inline } from '@/components/ArticleBody';
 import AskAI from '@/components/AskAI';
 import AuthorCard from '@/components/AuthorCard';
-import BlobBackground from '@/components/BlobBackground';
 import BlogCard from '@/components/BlogCard';
-import BlogCover from '@/components/BlogCover';
+import BlogCover, { coverFrame } from '@/components/BlogCover';
 import CTA from '@/components/CTA';
 import Footer from '@/components/Footer';
+import GlassCard from '@/components/GlassCard';
 import Header from '@/components/Header';
 import JsonLd from '@/components/JsonLd';
+import PhotoTop from '@/components/PhotoTop';
 import { authors } from '@/lib/authors';
 import { formatDate, getPost, posts, relatedPosts } from '@/lib/blog';
 import { pageMetadata } from '@/lib/metadata';
@@ -46,17 +46,14 @@ export default async function ArticlePage({ params }) {
       <Header />
 
       <article>
-        <header id="top" className="relative overflow-hidden bg-gradient-to-b from-charcoal to-black pt-12 md:pt-16">
-          <BlobBackground tone="dark" />
-          <div className="relative z-10 mx-auto max-w-5xl px-6 md:px-10">
-            <Link href="/blog" className="text-sm text-paper/60 transition-colors hover:text-paper">
-              ← All articles
-            </Link>
-            <div className="mx-auto mt-10 max-w-3xl text-center">
-              <p className="text-sm text-paper/60">
-                {post.category} · <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.minutes} min read
-              </p>
-              <h1 className="mt-4 text-balance text-4xl font-heading font-normal leading-[1.08] tracking-[-0.025em] text-paper md:text-6xl">
+        <PhotoTop
+          back={{ href: '/blog', label: 'All articles' }}
+          media={<BlogCover name={post.cover} className="absolute inset-0 !rounded-none !border-0" />}
+          photo={{ frame: coverFrame, offset: 'md:mt-2' }}
+          overlap="md:-mt-32"
+          head={
+            <>
+              <h1 className="text-balance text-4xl font-heading font-normal leading-[1.08] tracking-[-0.025em] text-paper md:text-6xl">
                 {post.title}
               </h1>
               <p className="mt-6 text-[15px] text-paper/70">
@@ -67,33 +64,32 @@ export default async function ArticlePage({ params }) {
                   </a>
                 ) : (
                   <span className="text-paper">{post.author}</span>
-                )}
+                )}{' '}
+                · <time dateTime={post.date}>{formatDate(post.date)}</time>
               </p>
-            </div>
-            <BlogCover name={post.cover} className="mt-12 aspect-[16/9] md:aspect-[2/1]" />
-          </div>
-        </header>
+            </>
+          }
+        >
+          <GlassCard title="The short answer" note={<><span className="hidden sm:inline">{post.category} · </span>{post.minutes} min read</>}>
+            <p className="p-6 text-lg leading-relaxed text-paper/90 md:p-8 md:text-xl md:leading-relaxed">
+              <Inline text={post.answer} />
+            </p>
+          </GlassCard>
+        </PhotoTop>
 
         <div className="bg-black py-14 md:py-20">
           <div className="mx-auto max-w-3xl px-6 md:px-10">
-            <div className="rounded-2xl border border-paper/10 bg-gradient-to-b from-[#171514] to-black p-6 md:p-8">
-              <p className="text-sm font-medium text-redBright">The short answer</p>
-              <p className="mt-3 text-lg leading-relaxed text-paper/90">
-                <Inline text={post.answer} />
-              </p>
-            </div>
-
             <AskAI
               label="Summarize this article with AI"
               prompt={`Summarize the key points of this article: ${site.url}${post.path}`}
-              className="mt-6 rounded-2xl border border-paper/10 bg-[#0b0a0a] p-6 sm:flex sm:items-center sm:justify-between sm:[&>p]:mb-0 md:px-8"
+              className="border-y border-paper/10 py-6 sm:flex sm:items-center sm:justify-between sm:[&>p]:mb-0"
             />
 
             <nav
               aria-label="In this article"
-              className="mt-6 rounded-2xl border border-paper/10 bg-[#0b0a0a] p-6 md:p-8"
+              className="border-b border-paper/10 py-8"
             >
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-paper/60">In this article</p>
+              <p className="text-sm text-paper/60">In this article</p>
               <ol className="mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-2">
                 {sections.map((s, i) => (
                   <li key={s.id}>

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import ServicePage from '@/components/ServicePage';
 import { pageMetadata } from '@/lib/metadata';
 import { serviceSchema, youtubeVideo } from '@/lib/site';
@@ -64,13 +65,33 @@ export default function PodcastingPage() {
   return (
     <ServicePage
       schema={serviceSchema({ path, name: 'Podcast Production', description, audience: 'Startups, founders and venture capital firms', faqs, videos })}
-      eyebrow="Grow"
       title="You talk. We handle the rest"
       intro="Record the conversation and hand it over. We edit it, mix it and turn every episode into weeks of content your audience will actually see."
+      photo={{
+        src: '/case-studies/new-economies/hero.jpg',
+        alt: 'Ollie Forsyth, host of New Economies, at the table in the podcast studio',
+        position: 'object-[45%_0%]',
+        stepsPosition: 'object-[45%_0%]',
+      }}
+      card={{
+        title: 'New Economies × Aventera',
+        note: (
+          <Link href="/casestudies/new-economies" className="transition-colors hover:text-paper">
+            See how →
+          </Link>
+        ),
+        value: (
+          <>
+            11K <span className="text-redBright">→</span> 45K
+          </>
+        ),
+        valueClass: 'whitespace-nowrap text-[2.75rem] md:text-8xl',
+        label: 'YouTube subscribers',
+      }}
       highlights={[
-        { title: 'Clean episodes', text: 'Studio-grade post-production' },
-        { title: 'Repurposed for every platform', text: 'Reels, Shorts, X, LinkedIn' },
-        { title: 'A clear plan', text: 'What goes where, and when' },
+        { label: 'Studio-grade post-production', value: 'Clean episodes' },
+        { label: 'Reels, Shorts, X, LinkedIn', value: 'Made for every platform' },
+        { label: 'What goes where, and when', value: 'A clear plan' },
       ]}
       portfolio={{
         title: 'Podcasting at its best',
@@ -97,16 +118,14 @@ export default function PodcastingPage() {
           { title: 'Hooked early', text: 'The strongest beat always comes first' },
         ],
       }}
-      scrollSteps={{
+      steps={{
         title: 'One recording. Weeks of reach.',
-        text: 'You bring the conversation. We turn it into a steady stream of content.',
         items: [
-          { title: 'Share the recording', art: 'share', text: 'Send us the raw recording along with any notes, links and brand assets.' },
-          { title: 'Shape the episode', art: 'shape', text: 'We edit and mix the full episode, then send it over for your feedback.' },
-          { title: 'Cut the clips', art: 'repurpose', text: 'The strongest moments become standalone content made for each platform.' },
-          { title: 'Publish with a plan', art: 'publish', text: 'Everything is mapped to a schedule, so one recording keeps working for weeks.' },
+          { title: 'Share the recording', icon: 'post', text: 'Send us the raw recording along with any notes, links and brand assets.' },
+          { title: 'Shape the episode', icon: 'find', text: 'We edit and mix the full episode, then send it over for your feedback.' },
+          { title: 'Cut the clips', icon: 'edit', text: 'The strongest moments become standalone content made for each platform.' },
+          { title: 'Publish with a plan', icon: 'grow', text: 'Everything is mapped to a schedule, so one recording keeps working for weeks.' },
         ],
-        result: { title: 'Your voice travels further', art: 'result' },
       }}
       faqs={faqs}
       cta={{

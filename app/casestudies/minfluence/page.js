@@ -4,8 +4,10 @@ import CTA from '@/components/CTA';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import JsonLd from '@/components/JsonLd';
+import PointList from '@/components/PointList';
 import StudyHero from '@/components/StudyHero';
 import StudySteps from '@/components/StudySteps';
+import { heading } from '@/components/ui';
 import { pageMetadata } from '@/lib/metadata';
 import { launchFilm, pageSchema } from '@/lib/site';
 
@@ -51,24 +53,7 @@ const stills = [
   { src: 'payoff.jpg', alt: 'Film still: LinkedIn Posts = Pipeline' },
 ];
 
-const heading = 'text-balance text-3xl font-heading font-normal leading-[1.1] tracking-[-0.025em] text-paper md:text-4xl';
 const body = 'text-[17px] leading-relaxed text-paper/70';
-
-function Points({ title, items }) {
-  return (
-    <div>
-      <h2 className={heading}>{title}</h2>
-      <ul className="mt-8 divide-y divide-paper/10 border-y border-paper/10">
-        {items.map((p) => (
-          <li key={p.title} className="py-5">
-            <h3 className="text-lg leading-snug text-paper">{p.title}</h3>
-            <p className="mt-1 text-[15px] leading-relaxed text-paper/70">{p.text}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
 
 export default function MinfluencePage() {
   return (
@@ -138,8 +123,8 @@ export default function MinfluencePage() {
 
       <section className="bg-charcoal py-16 md:py-24">
         <div className="mx-auto grid max-w-6xl gap-14 px-6 md:grid-cols-2 md:gap-12 md:px-10 lg:gap-16">
-          <Points title="The problem" items={problems} />
-          <Points title="The goals" items={goals} />
+          <PointList title="The problem" items={problems} />
+          <PointList title="The goals" items={goals} />
         </div>
       </section>
 
