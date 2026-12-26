@@ -1,3 +1,4 @@
+import AskAI from './AskAI';
 import BlobBackground from './BlobBackground';
 import CTA from './CTA';
 import Footer from './Footer';
@@ -171,6 +172,7 @@ export default function ServicePage({
               </details>
             ))}
           </div>
+          <AskAI label="Another question? Ask AI about us" className="mt-12 text-center" />
         </div>
       </section>
 

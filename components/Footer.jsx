@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import LogoMark from './LogoMark';
+import AskAI from './AskAI';
 import BlobBackground from './BlobBackground';
 import FooterLogo from './FooterLogo';
 
@@ -15,6 +16,7 @@ const columns = [
     heading: 'Company',
     links: [
       { name: 'Case Studies', href: '/casestudies' },
+      { name: 'Blog', href: '/blog' },
       { name: 'About', href: '/about' },
       { name: 'Careers', href: '/careers' },
       { name: 'Contact', href: '/contact' },
@@ -50,6 +52,7 @@ export default function Footer() {
             >
               contact@aventeramedia.in
             </a>
+            <AskAI label="Ask AI about us" className="mt-7" />
           </div>
 
           <div className="grid grid-cols-2 gap-x-10 gap-y-10 sm:grid-cols-3 md:gap-x-16 lg:gap-x-24">

@@ -43,9 +43,9 @@ export default function Hero() {
             <span className="block whitespace-nowrap">to scroll past<span className="text-redBright">.</span></span>
           </h1>
 
-          <p className="font-sub tracking-normal mx-auto mt-8 max-w-md text-lg leading-relaxed text-paper/70">
-            From launch to growth and beyond, we turn your story into
-            momentum that lasts.
+          <p className="mx-auto mt-8 text-balance font-sub text-lg tracking-normal text-paper/85">
+            Podcast <span className="text-redBright">·</span> Distribution <span className="hidden text-redBright sm:inline">·</span>{' '}
+            <span className="inline-block">Launch videos for tech companies</span>
           </p>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
