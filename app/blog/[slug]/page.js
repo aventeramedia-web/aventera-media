@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ArticleBody, { Inline } from '@/components/ArticleBody';
 import AskAI from '@/components/AskAI';
+import AuthorCard from '@/components/AuthorCard';
 import BlobBackground from '@/components/BlobBackground';
 import BlogCard from '@/components/BlogCard';
 import BlogCover from '@/components/BlogCover';
@@ -9,6 +10,7 @@ import CTA from '@/components/CTA';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import JsonLd from '@/components/JsonLd';
+import { authors } from '@/lib/authors';
 import { formatDate, getPost, posts, relatedPosts } from '@/lib/blog';
 import { pageMetadata } from '@/lib/metadata';
 import { articleSchema, site } from '@/lib/site';
@@ -34,6 +36,7 @@ export async function generateMetadata({ params }) {
 export default async function ArticlePage({ params }) {
   const post = getPost((await params).slug);
   if (!post) notFound();
+  const author = authors[post.author];
   const sections = post.blocks.filter((b) => b.type === 'h2');
   if (post.faqs.length) sections.push({ id: 'faq', text: 'Frequently asked questions' });
 
@@ -57,7 +60,14 @@ export default async function ArticlePage({ params }) {
                 {post.title}
               </h1>
               <p className="mt-6 text-[15px] text-paper/70">
-                Posted by <span className="text-paper">{post.author}</span>
+                Posted by{' '}
+                {author ? (
+                  <a href="#author" className="text-paper underline decoration-paper/30 underline-offset-4 transition-colors hover:decoration-redBright">
+                    {post.author}
+                  </a>
+                ) : (
+                  <span className="text-paper">{post.author}</span>
+                )}
               </p>
             </div>
             <BlogCover name={post.cover} className="mt-12 aspect-[16/9] md:aspect-[2/1]" />
@@ -119,6 +129,8 @@ export default async function ArticlePage({ params }) {
                 </dl>
               </section>
             )}
+
+            {author && <AuthorCard author={author} />}
           </div>
         </div>
       </article>

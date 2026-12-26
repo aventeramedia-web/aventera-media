@@ -13,7 +13,7 @@ answer: The short answer shown at the top of the article
 category: Launch Videos, Podcasting or Distribution
 cover: bars, calendar, checklist, formats, frames, guests, hub, mic, mixer, path, phone, rocket, same, script, signal, split, thumbs, tiers, timeline, wave or webinar
 date: 2026-12-26
-author: Optional, when it isn’t Prem Mishra
+author: Optional, when it isn’t Prem Mishra (add new people to lib/authors.js)
 updated: Optional date of a later change
 order: Optional number, to sort articles from the same day
 ---
