@@ -1,6 +1,6 @@
 import ServicePage from '@/components/ServicePage';
 import { pageMetadata } from '@/lib/metadata';
-import { serviceSchema } from '@/lib/site';
+import { launchFilm, serviceSchema } from '@/lib/site';
 
 const path = '/launch-videos';
 const description =
@@ -12,10 +12,43 @@ export const metadata = pageMetadata({
   description,
 });
 
+const faqs = [
+  {
+    q: 'What does Aventera Media include in a launch video?',
+    a: 'Everything from idea to final file: the concept, script, storyboard and shotlist, motion and product visuals, music and sound, and edits shaped for the places you plan to post. One team carries it the whole way.',
+  },
+  {
+    q: 'How much does a launch video cost?',
+    a: 'We quote each film on its scope, style and length. For planning, published market prices run from about $1,500–$5,000 with a freelancer to $10,000–$25,000 with a specialist studio, and $40,000 or more with a premium agency. Our [launch video cost guide](/blog/how-much-does-a-launch-video-cost) explains what each budget buys.',
+  },
+  {
+    q: 'How long does it take to make a launch video?',
+    a: 'Three to six weeks is common for a launch film, depending on its length and style. Bring your date to the first call and we’ll map out a realistic schedule, or tell you if it’s too tight.',
+  },
+  {
+    q: 'How long should a launch video be?',
+    a: 'Between 30 seconds and two minutes suits most launches. The film we made for [Minfluence](/casestudies/minfluence) runs 1:45, because it introduces a new idea and walks through the whole product.',
+  },
+  {
+    q: 'Is a launch video right for us?',
+    a: 'If seeing your product makes it click faster than reading about it, a film will earn its place. If your news fits comfortably in one sentence and an image, a simple post may do the job, and we’ll tell you so.',
+  },
+  {
+    q: 'Should the founder appear on camera?',
+    a: 'It’s a great choice when your story and credibility are a big part of why people will care. When the product speaks best for itself, motion and product visuals can carry the film. We’ll help you choose.',
+  },
+  {
+    q: 'We’re early and not public yet. Can we still work together?',
+    a: 'Yes. Designs, prototypes or a private build give us enough to start shaping the story.',
+  },
+];
+
+const videos = [launchFilm];
+
 export default function LaunchVideosPage() {
   return (
     <ServicePage
-      schema={serviceSchema({ path, name: 'Launch Video Production', description })}
+      schema={serviceSchema({ path, name: 'Launch Video Production', description, audience: 'Startups, founders and tech companies', faqs, videos })}
       eyebrow="Launch"
       title="Launch films people talk about"
       intro="Got a product launch or a big new feature coming up? We script, board and animate the film that introduces it, with original creative direction and motion design made to stand apart in a crowded feed."
@@ -84,32 +117,7 @@ export default function LaunchVideosPage() {
         result: { title: 'You take off', art: 'liftoff' },
       }}
       faqText="Quick answers to what founders usually want to know."
-      faqs={[
-        {
-          q: 'Is a launch video right for us?',
-          a: 'If seeing your product makes it click faster than reading about it, a film will earn its place. If your news fits comfortably in one sentence and an image, a simple post may do the job, and we’ll tell you so.',
-        },
-        {
-          q: 'What separates a strong launch film from a forgettable one?',
-          a: 'Focus. A strong film commits to a single message, opens on something worth watching and ends while people still want more. It also has a character that no other company could borrow.',
-        },
-        {
-          q: 'How soon can we have ours?',
-          a: 'It depends on the length and style of the film. Bring your date to the first call and we’ll map out a realistic schedule, or be upfront if it’s too tight.',
-        },
-        {
-          q: 'How is pricing decided?',
-          a: 'Scope, style and length shape the cost. Once we understand what you’re launching, we’ll send a quote that fits the project.',
-        },
-        {
-          q: 'Should the founder appear on camera?',
-          a: 'It’s a great choice when your story and credibility are a big part of why people will care. When the product speaks best for itself, motion and product visuals can carry the film. We’ll help you choose.',
-        },
-        {
-          q: 'We’re early and not public yet. Can we still work together?',
-          a: 'Yes. Designs, prototypes or a private build give us enough to start shaping the story.',
-        },
-      ]}
+      faqs={faqs}
       cta={{
         title: 'Let’s make your launch land.',
         text: 'Book a 30-minute call. Tell us what you’re launching, and we’ll share how we’d tell the story.',

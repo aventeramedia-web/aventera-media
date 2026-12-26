@@ -6,7 +6,7 @@ import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import JsonLd from '@/components/JsonLd';
 import { pageMetadata } from '@/lib/metadata';
-import { pageSchema } from '@/lib/site';
+import { launchFilm, pageSchema } from '@/lib/site';
 
 const path = '/casestudies/minfluence';
 const description =
@@ -85,6 +85,7 @@ export default function MinfluencePage() {
           name: 'Minfluence case study',
           type: 'WebPage',
           parent: { name: 'Case Studies', path: '/casestudies' },
+          videos: [launchFilm],
         })}
       />
       <Header />

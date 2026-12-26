@@ -22,6 +22,7 @@ Then open http://localhost:3000.
   `ffmpeg -i in.mp4 -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart out.mp4`
 - **Client logos**: `components/Marquee.jsx` and `public/logos`
 - **SEO**: homepage title, description and brand details in `lib/site.js`; service pages set theirs at the top of each `page.js`. Add new pages to `pages` in `lib/site.js` so they reach the sitemap
+- **Bing (IndexNow)**: the `.txt` file with a long code name in `public` proves site ownership when new pages are sent to Bing. Keep it
 - **Share image / favicon**: `app/opengraph-image.png`, `app/icon.png`
 
 ## Structure

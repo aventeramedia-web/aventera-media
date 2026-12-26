@@ -1,6 +1,6 @@
 import ServicePage from '@/components/ServicePage';
 import { pageMetadata } from '@/lib/metadata';
-import { serviceSchema } from '@/lib/site';
+import { serviceSchema, youtubeVideo } from '@/lib/site';
 
 const path = '/podcasting';
 const description =
@@ -12,10 +12,58 @@ export const metadata = pageMetadata({
   description,
 });
 
+const faqs = [
+  {
+    q: 'What does Aventera Media’s podcast service include?',
+    a: 'We edit and mix the full episode, cut the strongest moments into short clips for YouTube, Instagram, X and LinkedIn, and plan what gets published where and when. You record the conversation and send it over.',
+  },
+  {
+    q: 'How much does podcast production cost?',
+    a: 'Our quote depends on how often you publish, how long your episodes are and how much repurposing you need. For planning, published market prices for full-service video podcasts run from about $5,000 to $15,000 or more a month, and editing alone costs less. See our [podcast cost guide](/blog/how-much-does-podcast-production-cost).',
+  },
+  {
+    q: 'What results have you had with podcasts?',
+    a: 'We edit, package and distribute New Economies, which grew from 11K to 45K YouTube subscribers. Its LinkedIn posts reached 332K members in 28 days. The [full case study](/casestudies/new-economies) shows how.',
+  },
+  {
+    q: 'Who do you make podcasts for?',
+    a: 'Founders, startups, VCs and experts, mostly in tech. A good fit is a show with useful conversations that aren’t reaching enough people yet.',
+  },
+  {
+    q: 'I haven’t started my show yet. Can you help?',
+    a: 'Yes. Book a call and we’ll talk through the format, the setup and what to record first. Our guide on [how to start a video podcast](/blog/how-to-start-a-podcast-for-a-tech-company) is a good place to begin.',
+  },
+  {
+    q: 'Do you work with audio-only podcasts?',
+    a: 'We do. If you also film your episodes, we’ll have more material to repurpose across social platforms.',
+  },
+  {
+    q: 'Can you use episodes I’ve already published?',
+    a: 'Yes. A back catalogue is often full of moments that never got the attention they deserved, and we can cut new clips from it.',
+  },
+];
+
+const videos = [
+  youtubeVideo({
+    id: 'PANK9oqj6M0',
+    name: 'Cold Calling Is Dead: The Reality of Cold Calls in 2026',
+    description: 'A podcast episode about cold calling in 2026, from Aventera Media’s podcast portfolio.',
+    uploadDate: '2025-12-17T08:00:43-08:00',
+    duration: 'PT14M3S',
+  }),
+  youtubeVideo({
+    id: 'BIFTD650Ca4',
+    name: 'How Flora Fertility Raised $5M to Build a New Category',
+    description: 'A podcast conversation about raising $5M to build a new category, from Aventera Media’s podcast portfolio.',
+    uploadDate: '2026-08-04T09:30:04-07:00',
+    duration: 'PT75M39S',
+  }),
+];
+
 export default function PodcastingPage() {
   return (
     <ServicePage
-      schema={serviceSchema({ path, name: 'Podcast Production', description })}
+      schema={serviceSchema({ path, name: 'Podcast Production', description, audience: 'Startups, founders and venture capital firms', faqs, videos })}
       eyebrow="Grow"
       title="You talk. We handle the rest"
       intro="Record the conversation and hand it over. We edit it, mix it and turn every episode into weeks of content your audience will actually see."
@@ -60,24 +108,7 @@ export default function PodcastingPage() {
         ],
         result: { title: 'Your voice travels further', art: 'result' },
       }}
-      faqs={[
-        {
-          q: 'I haven’t started my show yet. Can you help?',
-          a: 'Yes. Book a call and we’ll talk through the format, the setup and what to record first.',
-        },
-        {
-          q: 'Do you work with audio-only podcasts?',
-          a: 'We do. If you also film your episodes, we’ll have more material to repurpose across social platforms.',
-        },
-        {
-          q: 'Can you use episodes I’ve already published?',
-          a: 'Absolutely. A back catalogue is often full of moments that never got the attention they deserved.',
-        },
-        {
-          q: 'How is pricing decided?',
-          a: 'It depends on how often you publish, how long your episodes are and how much repurposing you need. We’ll send a quote after a first call.',
-        },
-      ]}
+      faqs={faqs}
       cta={{
         title: 'Let’s make the next recording count.',
         text: 'Book a 30-minute call. We’ll look at what you’ve got and tell you exactly where we’d start.',

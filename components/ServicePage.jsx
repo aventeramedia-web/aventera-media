@@ -1,3 +1,4 @@
+import { Inline } from './ArticleBody';
 import AskAI from './AskAI';
 import BlobBackground from './BlobBackground';
 import CTA from './CTA';
@@ -168,7 +169,9 @@ export default function ServicePage({
                     +
                   </span>
                 </summary>
-                <p className="pb-6 text-[15px] leading-relaxed text-paper/65">{f.a}</p>
+                <p className="pb-6 text-[15px] leading-relaxed text-paper/65">
+                  <Inline text={f.a} />
+                </p>
               </details>
             ))}
           </div>

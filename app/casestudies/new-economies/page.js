@@ -7,7 +7,7 @@ import Header from '@/components/Header';
 import JsonLd from '@/components/JsonLd';
 import YouTubeVideo from '@/components/YouTubeVideo';
 import { pageMetadata } from '@/lib/metadata';
-import { pageSchema } from '@/lib/site';
+import { pageSchema, youtubeVideo } from '@/lib/site';
 
 const path = '/casestudies/new-economies';
 const description =
@@ -84,6 +84,15 @@ export default function NewEconomiesPage() {
           name: 'New Economies case study',
           type: 'WebPage',
           parent: { name: 'Case Studies', path: '/casestudies' },
+          videos: [
+            youtubeVideo({
+              id: recent.id,
+              name: recent.title,
+              description: 'An episode of the New Economies podcast, edited and distributed by Aventera Media.',
+              uploadDate: '2026-10-16T05:27:56-07:00',
+              duration: 'PT64M25S',
+            }),
+          ],
         })}
       />
       <Header />
