@@ -110,7 +110,7 @@ export default function Services() {
 
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {services.map((s) => (
-            <SpotlightCard key={s.name} href={s.href} label={`Explore ${s.name}`}>
+            <SpotlightCard key={s.name} href={s.href} label={`Learn more about ${s.name}`}>
               <CardThumb eyebrow={s.eyebrow} image={s.image} alt={s.name}>
                 {s.href === '/podcasting' ? <SoundWave /> : <ViralPost />}
               </CardThumb>
@@ -118,16 +118,17 @@ export default function Services() {
               <div className="flex flex-1 flex-col px-5 pb-6 pt-7 md:px-7 md:pb-7">
                 <h3 className="text-2xl font-heading font-semibold tracking-[-0.025em] text-paper md:text-[1.75rem]">{s.name}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-paper/75">{s.desc}</p>
-                <div className="mt-auto flex flex-col gap-6 pt-6">
-                  <ul className="flex flex-wrap gap-2">
+                <div className="flex flex-1 flex-col gap-6 pt-6">
+                  <ul className="flex flex-wrap gap-x-5 gap-y-2 border-t border-paper/10 pt-5">
                     {s.bullets.map((b) => (
-                      <li key={b} className="rounded-full border border-paper/15 bg-paper/[.06] px-3 py-1.5 text-[13px] text-paper/80">
+                      <li key={b} className="flex items-center gap-2 text-[13px] text-paper/70">
+                        <span className="h-1 w-1 rounded-full bg-redBright" />
                         {b}
                       </li>
                     ))}
                   </ul>
-                  <span className={`${primaryButton} card-button w-full group-hover:brightness-125 sm:w-auto sm:self-start`}>
-                    Explore {s.name}
+                  <span className={`${primaryButton} card-button mt-auto self-start group-hover:bg-white`}>
+                    Learn more
                   </span>
                 </div>
               </div>

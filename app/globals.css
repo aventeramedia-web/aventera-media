@@ -122,6 +122,15 @@ button:focus-visible {
 @keyframes scene-flame { from { transform: scaleY(0.7); } to { transform: scaleY(1.15); } }
 @keyframes scene-slide { from { transform: translateX(var(--from)); } }
 
+/* The faint circuit behind the page (CallCircuit.jsx) */
+.circuit-fall {
+  background: linear-gradient(transparent 88%, rgba(255, 65, 65, 0.4)) center top / 1px 1200px repeat-y;
+  animation: circuit-fall 8s linear infinite;
+}
+.circuit-pulse { stroke-dasharray: 0.12 1.12; opacity: 0.4; animation: circuit-pulse 4s linear infinite; }
+@keyframes circuit-fall { to { transform: translateY(1200px); } }
+@keyframes circuit-pulse { from { stroke-dashoffset: 0.12; } to { stroke-dashoffset: -1; } }
+
 /* Homepage service cards */
 .sound-bar { animation: cyborg-bar ease-in-out infinite alternate; }
 .card-button::after { transition: translate 0.25s; }

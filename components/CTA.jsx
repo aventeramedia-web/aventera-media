@@ -1,3 +1,4 @@
+import CallCircuit from './CallCircuit';
 import { calendly, primaryButton } from './ui';
 
 const defaultText =
@@ -5,8 +6,9 @@ const defaultText =
 
 export default function CTA({ title = 'Let’s make the next recording count.', text = defaultText }) {
   return (
-    <section id="contact" className="bg-black py-24 md:py-32">
-      <div className="mx-auto max-w-6xl px-6 text-center md:px-10">
+    <section id="contact" className="relative bg-black py-24 md:py-32">
+      <CallCircuit />
+      <div className="relative mx-auto max-w-6xl px-6 text-center md:px-10">
         <h2 className="mx-auto max-w-2xl text-balance text-4xl font-heading font-semibold leading-[1.1] tracking-[-0.025em] text-paper md:text-5xl">
           {title}
         </h2>

@@ -13,7 +13,7 @@ const services = [
 
 const navItem =
   'rounded-full px-3.5 py-2 text-sm font-medium text-paper transition-colors hover:bg-paper/10';
-const callButton = 'chevron items-center justify-center gap-2 rounded-full bg-gradient-to-br from-redBright to-wine font-medium text-paper transition hover:brightness-110';
+const callButton = 'chevron items-center justify-center gap-2 rounded-full bg-[#f2f2f2] font-medium text-ink transition hover:bg-white';
 const mobileItem = 'rounded-lg px-2 py-2.5 text-[15px] text-paper/80 hover:bg-paper/10';
 
 // Clear over the top of the page, then a floating pill once you scroll.
