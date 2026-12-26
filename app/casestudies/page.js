@@ -10,12 +10,12 @@ import { pageSchema } from '@/lib/site';
 
 const path = '/casestudies';
 const description =
-  'Case studies from Aventera Media: podcasting, clipping and launch video work for New Economies, Cluely, Raj Shamani and Minfluence.';
+  'Clients and case studies from Aventera Media: podcasting, trailers, clipping and launch video work for New Economies, Not Alone, Shashank Udupa, Minfluence and more.';
 
-export const metadata = pageMetadata({ path, title: 'Case Studies | Aventera Media', description });
+export const metadata = pageMetadata({ path, title: 'Clients and Case Studies | Aventera Media', description });
 
 // A study without an href shows as "Coming soon". Without a cover, the logo sits on
-// a red glow, or on flat grey with `plain`. Photos look faded until hovered.
+// a red glow. Photos look faded until hovered.
 const studies = [
   {
     href: '/casestudies/new-economies',
@@ -28,16 +28,39 @@ const studies = [
     href: '/casestudies/minfluence',
     client: 'Minfluence',
     service: 'Launch Video',
-    plain: true,
+    cover: '/case-studies/minfluence/hero.jpg',
     logo: { src: '/logos/minfluence.png', width: 659, height: 106 },
   },
   {
+    href: '/casestudies/not-alone',
+    client: 'Not Alone',
+    service: 'Podcasting',
+    cover: '/case-studies/not-alone/hero.jpg',
+    logo: { src: '/logos/not-alone.svg', width: 591, height: 144 },
+  },
+  {
+    href: '/casestudies/shashank-udupa',
+    client: 'Shashank Udupa',
+    service: 'Podcasting',
+    cover: '/case-studies/shashank-udupa/hero.jpg',
+    logo: { src: '/logos/shashank-udupa.png', width: 720, height: 335, className: 'w-2/5' },
+  },
+  {
+    href: '/casestudies/the-anatomy-of-a-dream',
+    client: 'The Anatomy of a Dream',
+    service: 'Podcasting',
+    cover: '/case-studies/the-anatomy-of-a-dream/hero.jpg',
+    logo: { src: '/logos/the-anatomy-of-a-dream.png', width: 720, height: 229, className: 'w-2/5' },
+  },
+  {
+    href: '/casestudies/cluely',
     client: 'Cluely',
     service: 'Clipping',
     cover: '/case-studies/cluely/cover.jpg',
     logo: { src: '/logos/cluely.png', width: 458, height: 120 },
   },
   {
+    href: '/casestudies/raj-shamani',
     client: 'Raj Shamani',
     service: 'Clipping',
     cover: '/case-studies/raj-shamani/cover.jpg',
@@ -46,14 +69,12 @@ const studies = [
 ];
 
 function StudyCard({ study }) {
-  const { href, client, service, cover, plain, logo } = study;
+  const { href, client, service, cover, logo } = study;
 
   const content = (
     <>
       <div
-        className={`relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl border border-paper/10 ${
-          plain ? 'bg-[#161616]' : 'bg-[radial-gradient(circle_at_50%_120%,#8f0808,#3a0404_45%,#120c0c_80%)]'
-        }`}
+        className="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl border border-paper/10 bg-[radial-gradient(circle_at_50%_120%,#8f0808,#3a0404_45%,#120c0c_80%)]"
       >
         {cover && (
           <Image
@@ -71,7 +92,7 @@ function StudyCard({ study }) {
             alt=""
             width={logo.width}
             height={logo.height}
-            className={`relative h-auto w-1/2 max-w-[240px] ${plain ? 'opacity-60 transition-opacity group-hover:opacity-100' : ''}`}
+            className={`relative h-auto ${logo.className || 'w-1/2'} max-w-[240px]`}
           />
         )}
         {!href && (
@@ -95,14 +116,14 @@ function StudyCard({ study }) {
 export default function CaseStudiesPage() {
   return (
     <main>
-      <JsonLd data={pageSchema({ path, name: 'Case Studies', type: 'CollectionPage' })} />
+      <JsonLd data={pageSchema({ path, name: 'Clients', type: 'CollectionPage' })} />
       <Header />
 
       <section id="top" className="relative overflow-hidden bg-gradient-to-b from-charcoal to-black pb-24 pt-20 md:pb-32 md:pt-28">
         <BlobBackground tone="dark" />
         <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-10">
           <h1 className="text-center text-5xl font-heading font-normal leading-[1.08] tracking-[-0.025em] text-paper md:text-7xl">
-            Case Studies<span className="text-redBright">.</span>
+            Clients<span className="text-redBright">.</span>
           </h1>
           <ul className="mt-16 grid gap-x-6 gap-y-12 sm:grid-cols-2 md:mt-20 lg:grid-cols-3 lg:gap-y-16">
             {studies.map((s) => (

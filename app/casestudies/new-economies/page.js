@@ -1,10 +1,10 @@
 import Image from 'next/image';
-import Link from 'next/link';
-import BlobBackground from '@/components/BlobBackground';
 import CTA from '@/components/CTA';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import JsonLd from '@/components/JsonLd';
+import StudyHero from '@/components/StudyHero';
+import StudySteps from '@/components/StudySteps';
 import Testimonial from '@/components/Testimonial';
 import YouTubeVideo from '@/components/YouTubeVideo';
 import { pageMetadata } from '@/lib/metadata';
@@ -28,15 +28,21 @@ const challenges = [
 ];
 
 const blueprint = [
-  { title: 'Podcast editing', text: 'The full episode edited end to end: multicam cuts, pacing, sound and the trailer.' },
-  { title: 'Packaging', text: 'One bold claim and one face per thumbnail, with titles and A/B tests for every episode.' },
-  { title: 'Clips and hooks', text: 'Clips from every episode, each with a written hook and an on-video title.' },
-  { title: 'Distribution', text: 'Native posts on YouTube, X, Instagram and LinkedIn, with results reviewed weekly.' },
+  { icon: 'edit', title: 'Podcast editing', text: 'The full episode edited end to end: multicam cuts, pacing, sound and the trailer.' },
+  { icon: 'hook', title: 'Packaging', text: 'One bold claim and one face per thumbnail, with titles and A/B tests for every episode.' },
+  { icon: 'find', title: 'Clips and hooks', text: 'Clips from every episode, each with a written hook and an on-video title.' },
+  { icon: 'post', title: 'Distribution', text: 'Native posts on YouTube, X, Instagram and LinkedIn, with results reviewed weekly.' },
+];
+
+const facts = [
+  { label: 'YouTube, 90 days', value: '490K views' },
+  { label: 'LinkedIn, 28 days', value: '675K impressions' },
+  { label: 'Top clip on X', value: '58K views' },
 ];
 
 const clips = [
-  { src: 'x-reid-hoffman.jpg', width: 740, height: 826, value: '58K views', label: 'Reid Hoffman on Sam Altman', alt: 'Post on X with a Reid Hoffman clip, 58K views' },
-  { src: 'x-peter-deng.jpg', width: 738, height: 826, value: '23.8K views', label: 'Peter Deng on Uber', alt: 'Post on X with a Peter Deng clip about Uber, 23.8K views' },
+  { src: 'x-reid-hoffman.jpg', href: 'https://x.com/ollieforsyth/status/2088238666380632441', width: 740, height: 826, value: '58K views', label: 'Reid Hoffman on Sam Altman', alt: 'Post on X with a Reid Hoffman clip, 58K views' },
+  { src: 'x-peter-deng.jpg', href: 'https://x.com/ollieforsyth/status/2129755522614047051', width: 738, height: 826, value: '23.8K views', label: 'Peter Deng on Uber', alt: 'Post on X with a Peter Deng clip about Uber, 23.8K views' },
 ];
 
 const results = [
@@ -84,7 +90,7 @@ export default function NewEconomiesPage() {
           path,
           name: 'New Economies case study',
           type: 'WebPage',
-          parent: { name: 'Case Studies', path: '/casestudies' },
+          parent: { name: 'Clients', path: '/casestudies' },
           videos: [
             youtubeVideo({
               id: recent.id,
@@ -99,42 +105,27 @@ export default function NewEconomiesPage() {
       />
       <Header />
 
-      <section id="top" className="relative overflow-hidden bg-gradient-to-b from-charcoal to-black pt-12 md:pt-16">
-        <BlobBackground tone="dark" />
-        <div className="relative z-10 mx-auto max-w-6xl px-6 md:px-10">
-          <Link href="/casestudies" className="text-sm text-paper/60 transition-colors hover:text-paper">
-            ← All case studies
-          </Link>
-          <div className="mx-auto mt-10 max-w-3xl text-center">
-            <p className="text-sm text-paper/60">Podcasting · Case study · 2026</p>
-            <h1 className="mt-4 text-balance text-5xl font-heading font-normal leading-[1.08] tracking-[-0.025em] text-paper md:text-7xl">
-              New Economies<span className="text-redBright">.</span>
-            </h1>
-            <p className="mx-auto mt-5 max-w-xl text-balance font-sub text-lg leading-relaxed tracking-normal text-paper/70 md:text-xl">
-              How we helped Ollie Forsyth’s podcast grow from 11K to 45K subscribers.
-            </p>
-          </div>
-
-          <div className="relative mt-12 aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-video md:mt-16">
-            <Image
-              src={`${img}/hero.jpg`}
-              alt="Ollie Forsyth, host of New Economies, at the table in the podcast studio"
-              fill
-              priority
-              sizes="(min-width: 1152px) 1072px, 100vw"
-              className="object-cover object-[45%_50%]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 via-35% to-transparent to-65%" />
-            <Image
-              src="/logos/new-economies.png"
-              alt=""
-              width={884}
-              height={120}
-              className="absolute bottom-[14%] left-1/2 h-auto w-3/5 max-w-[460px] -translate-x-1/2"
-            />
-          </div>
-        </div>
-      </section>
+      <StudyHero
+        logo={{ src: '/logos/new-economies.png', alt: 'New Economies', width: 884, height: 120, className: 'max-w-[280px] md:max-w-[460px]' }}
+        tagline="How we helped Ollie Forsyth’s podcast grow from 11K to 45K subscribers."
+        photo={{
+          src: `${img}/hero.jpg`,
+          alt: 'Ollie Forsyth, host of New Economies, at the table in the podcast studio',
+          position: 'object-[45%_0%]',
+          offset: 'md:mt-6',
+          shortFade: true,
+        }}
+        title="New Economies × Aventera"
+        note="2026"
+        value={
+          <>
+            11K <span className="text-redBright">→</span> 45K
+          </>
+        }
+        valueClass="whitespace-nowrap text-[2.75rem] md:text-8xl"
+        label="YouTube subscribers"
+        facts={facts}
+      />
 
       <section className="bg-black py-16 md:py-24">
         <div className="mx-auto max-w-3xl px-6 md:px-10">
@@ -166,18 +157,10 @@ export default function NewEconomiesPage() {
               </li>
             ))}
           </ul>
-
-          <h2 className={`${heading} mt-16 md:mt-20`}>The blueprint</h2>
-          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-            {blueprint.map((b) => (
-              <li key={b.title} className={`${card} p-6 md:p-7`}>
-                <h3 className="text-xl font-heading font-normal tracking-[-0.025em] text-paper">{b.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-paper/65">{b.text}</p>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
+
+      <StudySteps steps={blueprint} photo={{ src: `${img}/hero.jpg`, position: 'object-[45%_0%]' }} />
 
       <section className="bg-charcoal py-16 md:py-24">
         <div className="mx-auto max-w-6xl px-6 md:px-10">
@@ -193,6 +176,15 @@ export default function NewEconomiesPage() {
                 <Shot src={c.src} width={c.width} height={c.height} sizes="(min-width: 1152px) 524px, 50vw" alt={c.alt} />
                 <p className="mt-4 text-lg font-heading font-normal tracking-[-0.02em] text-paper">{c.value}</p>
                 <p className="mt-1 text-sm leading-snug text-paper/60">{c.label}</p>
+                <a
+                  href={c.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`See the post on X: ${c.label}`}
+                  className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-paper/20 px-5 text-sm text-paper transition-colors hover:border-paper/50 hover:bg-paper/10"
+                >
+                  See post <span aria-hidden="true">↗</span>
+                </a>
               </li>
             ))}
           </ul>

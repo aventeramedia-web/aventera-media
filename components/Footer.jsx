@@ -15,7 +15,7 @@ const columns = [
   {
     heading: 'Company',
     links: [
-      { name: 'Case Studies', href: '/casestudies' },
+      { name: 'Clients', href: '/casestudies' },
       { name: 'Blog', href: '/blog' },
       { name: 'About', href: '/about' },
       { name: 'Careers', href: '/careers' },
