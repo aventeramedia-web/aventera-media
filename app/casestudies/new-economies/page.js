@@ -120,7 +120,7 @@ export default function NewEconomiesPage() {
           <Link href="/casestudies" className="text-sm text-paper/60 transition-colors hover:text-paper">
             ← All case studies
           </Link>
-          <p className="mt-10 text-sm font-medium uppercase tracking-widest text-redBright">Case study · New Economies</p>
+          <p className="mt-10 text-sm font-medium uppercase tracking-widest text-redBright">Podcasting · New Economies</p>
           <h1 className="mt-4 max-w-4xl text-balance text-4xl font-heading font-normal leading-[1.08] tracking-[-0.025em] text-paper sm:text-5xl md:text-6xl lg:text-7xl">
             From 11K to 45K subscribers, one episode at a time<span className="text-redBright">.</span>
           </h1>
