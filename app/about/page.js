@@ -114,6 +114,10 @@ export default function AboutPage() {
           <div>
             <h2 className={heading}>{founder.name}</h2>
             <p className="mt-3 text-[17px] leading-relaxed text-paper/70">{founder.role}</p>
+            <p className="mt-3 max-w-xl text-pretty text-[17px] leading-relaxed text-paper/70">
+              Prem leads a team that handles production, packaging and distribution for podcasts, and launch films for
+              companies.
+            </p>
             <div className="mt-6 flex flex-wrap gap-3">
               {[
                 ['LinkedIn', founder.linkedin],
